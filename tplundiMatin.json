@@ -1,0 +1,109 @@
+db.createCollection("etudiants") :    { ok: 1 }
+
+db.etudiants.insertMany([nom:"Zola",prénom:"Emile",âge:32,ville:"Paris"],[nom:"Sensei",prénom:"Tabouret",âge:28,ville:"Lyon"],[nom:"PRX",prénom:"Forsaken",âge:25,ville:"Chicago"],[nom:"Moretti",prénom:"Klein",âge:27,ville:"Backlund"],[nom:"Allier",prénom:"Esteban",âge:20,ville:"Lyon"])
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('69aeb22fa074f9577e2e7a9e'),
+    '1': ObjectId('69aeb22fa074f9577e2e7a9f'),
+    '2': ObjectId('69aeb22fa074f9577e2e7aa0'),
+    '3': ObjectId('69aeb22fa074f9577e2e7aa1'),
+    '4': ObjectId('69aeb22fa074f9577e2e7aa2')
+  }
+}
+
+
+db.etudiants.find()
+
+{
+  _id: ObjectId('69aeb22fa074f9577e2e7a9e'),
+  nom: 'Zola',
+  'prénom': 'Emile',
+  'âge': 32,
+  ville: 'Paris'
+},
+{
+  _id: ObjectId('69aea10ca074f9577e2e7a9c'),
+  nom: 'Moretti',
+  'prénom': 'Klein',
+  'âge': 27,
+  ville: 'Backlund',
+}{
+  _id: ObjectId('69aeb22fa074f9577e2e7aa0'),
+  nom: 'PRX',
+  'prénom': 'Forsaken',
+  'âge': 25,
+  ville: 'Chicago'
+}{
+  _id: ObjectId('69aeb22fa074f9577e2e7aa2'),
+  nom: 'Allier',
+  'prénom': 'Esteban',
+  'âge': 20,
+  ville: 'Lyon'
+}{
+  _id: ObjectId('69aeb22fa074f9577e2e7a9f'),
+  nom: 'Sensei',
+  'prénom': 'Tabouret',
+  'âge': 28,
+  ville: 'Lyon'
+}
+
+db.etudiants.find( {âge : {$gt : 20}} )
+{
+  _id: ObjectId('69aea10ca074f9577e2e7a9b'),
+  nom: 'PRX',
+  'prénom': 'Forsaken',
+  'âge': 25,
+  ville: 'Chicago',
+}
+{
+  _id: ObjectId('69aea10ca074f9577e2e7a9c'),
+  nom: 'Moretti',
+  'prénom': 'Klein',
+  'âge': 27,
+  ville: 'Backlund',
+}{
+  _id: ObjectId('69aeb22fa074f9577e2e7a9e'),
+  nom: 'Zola',
+  'prénom': 'Emile',
+  'âge': 32,
+  ville: 'Paris'
+}
+{
+  _id: ObjectId('69aeb22fa074f9577e2e7a9f'),
+  nom: 'Sensei',
+  'prénom': 'Tabouret',
+  'âge': 28,
+  ville: 'Lyon'
+}
+
+db.etudiants.updateOne({nom:"Zola"},{
+  $set : {ville : "Parisienne", âge : 19}
+})
+
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 0,
+  upsertedCount: 0
+}
+db.etudiants.updateMany({}, {$set : {notes :[]}})
+
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 5,
+  modifiedCount: 5,
+  upsertedCount: 0
+}
+
+db.etudiants.deleteMany({ville : "Lyon"})
+
+{
+  acknowledged: true,
+  deletedCount: 2
+}
+
+d.etudiants.find().count() 
+
+:3

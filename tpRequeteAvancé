@@ -1,0 +1,4492 @@
+1. db.films.find({$and:[{annee:{$gte:2010}},{annee:{$lte:2020}}]}) 
+
+[{
+  "titre": "The Dark Knight Rises",
+  "annee": 2012,
+  "genres": [
+    "Action",
+    "Thriller"
+  ],
+  "note": 8.4,
+  "votes": 1700000,
+  "acteurs": [
+    "Christian Bale",
+    "Tom Hardy",
+    "Anne Hathaway"
+  ],
+  "realisateur": "Christopher Nolan",
+  "synopsis": "Huit ans après la chute du Joker, Batman doit revenir pour affronter Bane, une nouvelle menace pour Gotham.",
+  "duree": 164
+},
+{
+  "titre": "Interstellar",
+  "annee": 2014,
+  "genres": [
+    "Adventure",
+    "Drama",
+    "Sci-Fi"
+  ],
+  "note": 8.7,
+  "votes": 2100000,
+  "acteurs": [
+    "Matthew McConaughey",
+    "Anne Hathaway",
+    "Jessica Chastain"
+  ],
+  "realisateur": "Christopher Nolan",
+  "synopsis": "Une équipe d'astronautes voyage à travers un trou de ver pour trouver une nouvelle planète habitable.",
+  "duree": 169
+},
+{
+  "titre": "The Avengers",
+  "annee": 2012,
+  "genres": [
+    "Action",
+    "Sci-Fi",
+    "Adventure"
+  ],
+  "note": 8,
+  "votes": 1400000,
+  "acteurs": [
+    "Robert Downey Jr.",
+    "Chris Evans",
+    "Scarlett Johansson"
+  ],
+  "realisateur": "Joss Whedon",
+  "synopsis": "Les super-héros de Marvel s'unissent pour empêcher Loki d'envahir la Terre.",
+  "duree": 143
+},
+{
+  "titre": "Avengers: Age of Ultron",
+  "annee": 2015,
+  "genres": [
+    "Action",
+    "Sci-Fi"
+  ],
+  "note": 7.3,
+  "votes": 900000,
+  "acteurs": [
+    "Robert Downey Jr.",
+    "Chris Evans",
+    "Mark Ruffalo"
+  ],
+  "realisateur": "Joss Whedon",
+  "synopsis": "Les Avengers affrontent Ultron, une IA incontrôlable créée pour protéger le monde.",
+  "duree": 141
+},
+{
+  "titre": "Avengers: Infinity War",
+  "annee": 2018,
+  "genres": [
+    "Action",
+    "Sci-Fi",
+    "Adventure"
+  ],
+  "note": 8.4,
+  "votes": 1200000,
+  "acteurs": [
+    "Robert Downey Jr.",
+    "Chris Hemsworth",
+    "Josh Brolin"
+  ],
+  "realisateur": "Anthony Russo & Joe Russo",
+  "synopsis": "Les Avengers tentent d'arrêter Thanos avant qu'il ne réunisse toutes les Pierres d'Infinité.",
+  "duree": 149
+},
+{
+  "titre": "Avengers: Endgame",
+  "annee": 2019,
+  "genres": [
+    "Action",
+    "Sci-Fi",
+    "Drama"
+  ],
+  "note": 8.4,
+  "votes": 1400000,
+  "acteurs": [
+    "Robert Downey Jr.",
+    "Chris Evans",
+    "Scarlett Johansson"
+  ],
+  "realisateur": "Anthony Russo & Joe Russo",
+  "synopsis": "Les survivants du Snap se rassemblent pour inverser les actions de Thanos.",
+  "duree": 181
+},
+{
+  "titre": "The Hobbit: An Unexpected Journey",
+  "annee": 2012,
+  "genres": [
+    "Adventure",
+    "Fantasy"
+  ],
+  "note": 7.8,
+  "votes": 800000,
+  "acteurs": [
+    "Martin Freeman",
+    "Ian McKellen",
+    "Richard Armitage"
+  ],
+  "realisateur": "Peter Jackson",
+  "synopsis": "Bilbo Baggins rejoint un groupe de nains pour reprendre leur royaume aux griffes d'un dragon.",
+  "duree": 169
+},
+{
+  "titre": "The Hobbit: The Desolation of Smaug",
+  "annee": 2013,
+  "genres": [
+    "Adventure",
+    "Fantasy"
+  ],
+  "note": 7.8,
+  "votes": 750000,
+  "acteurs": [
+    "Martin Freeman",
+    "Ian McKellen",
+    "Richard Armitage"
+  ],
+  "realisateur": "Peter Jackson",
+  "synopsis": "Bilbo et les nains poursuivent leur quête vers la Montagne Solitaire et affrontent le dragon Smaug.",
+  "duree": 161
+},
+{
+  "titre": "The Hobbit: The Battle of the Five Armies",
+  "annee": 2014,
+  "genres": [
+    "Adventure",
+    "Fantasy",
+    "Action"
+  ],
+  "note": 7.4,
+  "votes": 700000,
+  "acteurs": [
+    "Martin Freeman",
+    "Ian McKellen",
+    "Luke Evans"
+  ],
+  "realisateur": "Peter Jackson",
+  "synopsis": "Les forces de la Terre du Milieu convergent pour une bataille décisive autour de l'or d'Erebor.",
+  "duree": 144
+},
+{
+  "titre": "The Revenant",
+  "annee": 2015,
+  "genres": [
+    "Adventure",
+    "Drama"
+  ],
+  "note": 8,
+  "votes": 800000,
+  "acteurs": [
+    "Leonardo DiCaprio",
+    "Tom Hardy",
+    "Domhnall Gleeson"
+  ],
+  "realisateur": "Alejandro G. Iñárritu",
+  "synopsis": "Un trappeur laissé pour mort cherche à survivre et à se venger dans une nature hostile.",
+  "duree": 156
+},
+{
+  "titre": "The Wolf of Wall Street",
+  "annee": 2013,
+  "genres": [
+    "Biography",
+    "Crime",
+    "Drama"
+  ],
+  "note": 8.2,
+  "votes": 1500000,
+  "acteurs": [
+    "Leonardo DiCaprio",
+    "Jonah Hill",
+    "Margot Robbie"
+  ],
+  "realisateur": "Martin Scorsese",
+  "synopsis": "L'ascension et la chute d'un courtier sans scrupules dans la finance américaine.",
+  "duree": 180
+},
+{
+  "titre": "Django Unchained",
+  "annee": 2012,
+  "genres": [
+    "Drama",
+    "Western"
+  ],
+  "note": 8.4,
+  "votes": 1600000,
+  "acteurs": [
+    "Jamie Foxx",
+    "Christoph Waltz",
+    "Leonardo DiCaprio"
+  ],
+  "realisateur": "Quentin Tarantino",
+  "synopsis": "Un esclave affranchi s'allie à un chasseur de primes pour libérer sa femme d'un plantationnaire cruel.",
+  "duree": 165
+},
+{
+  "titre": "Mad Max: Fury Road",
+  "annee": 2015,
+  "genres": [
+    "Action",
+    "Adventure",
+    "Sci-Fi"
+  ],
+  "note": 8.1,
+  "votes": 1100000,
+  "acteurs": [
+    "Tom Hardy",
+    "Charlize Theron",
+    "Nicholas Hoult"
+  ],
+  "realisateur": "George Miller",
+  "synopsis": "Dans un désert post-apocalyptique, une guerrière se rebelle contre un tyran avec l'aide de Max.",
+  "duree": 120
+},
+{
+  "titre": "Edge of Tomorrow",
+  "annee": 2014,
+  "genres": [
+    "Action",
+    "Sci-Fi"
+  ],
+  "note": 7.9,
+  "votes": 750000,
+  "acteurs": [
+    "Tom Cruise",
+    "Emily Blunt",
+    "Bill Paxton"
+  ],
+  "realisateur": "Doug Liman",
+  "synopsis": "Un soldat revit la même journée de bataille contre des extraterrestres, gagnant en compétences à chaque boucle.",
+  "duree": 113
+},
+{
+  "titre": "Gravity",
+  "annee": 2013,
+  "genres": [
+    "Drama",
+    "Sci-Fi",
+    "Thriller"
+  ],
+  "note": 7.7,
+  "votes": 850000,
+  "acteurs": [
+    "Sandra Bullock",
+    "George Clooney"
+  ],
+  "realisateur": "Alfonso Cuarón",
+  "synopsis": "Deux astronautes luttent pour survivre après la destruction de leur navette spatiale.",
+  "duree": 91
+},
+{
+  "titre": "The Martian",
+  "annee": 2015,
+  "genres": [
+    "Adventure",
+    "Drama",
+    "Sci-Fi"
+  ],
+  "note": 8,
+  "votes": 900000,
+  "acteurs": [
+    "Matt Damon",
+    "Jessica Chastain",
+    "Chiwetel Ejiofor"
+  ],
+  "realisateur": "Ridley Scott",
+  "synopsis": "Un astronaute laissé pour mort sur Mars tente de survivre en cultivant de la nourriture et en contactant la Terre.",
+  "duree": 144
+},
+{
+  "titre": "Arrival",
+  "annee": 2016,
+  "genres": [
+    "Drama",
+    "Sci-Fi"
+  ],
+  "note": 7.9,
+  "votes": 750000,
+  "acteurs": [
+    "Amy Adams",
+    "Jeremy Renner",
+    "Forest Whitaker"
+  ],
+  "realisateur": "Denis Villeneuve",
+  "synopsis": "Une linguiste est chargée de communiquer avec des extraterrestres arrivés sur Terre.",
+  "duree": 116
+},
+{
+  "titre": "Blade Runner 2049",
+  "annee": 2017,
+  "genres": [
+    "Sci-Fi",
+    "Drama"
+  ],
+  "note": 8,
+  "votes": 600000,
+  "acteurs": [
+    "Ryan Gosling",
+    "Harrison Ford",
+    "Ana de Armas"
+  ],
+  "realisateur": "Denis Villeneuve",
+  "synopsis": "Un blade runner découvre un secret qui pourrait plonger ce qui reste de la société dans le chaos.",
+  "duree": 164
+},
+{
+  "titre": "Whiplash",
+  "annee": 2014,
+  "genres": [
+    "Drama",
+    "Music"
+  ],
+  "note": 8.5,
+  "votes": 900000,
+  "acteurs": [
+    "Miles Teller",
+    "J.K. Simmons"
+  ],
+  "realisateur": "Damien Chazelle",
+  "synopsis": "Un jeune batteur de jazz subit la pression d'un professeur tyrannique.",
+  "duree": 107
+},
+{
+  "titre": "La La Land",
+  "annee": 2016,
+  "genres": [
+    "Comedy",
+    "Drama",
+    "Music"
+  ],
+  "note": 8,
+  "votes": 650000,
+  "acteurs": [
+    "Ryan Gosling",
+    "Emma Stone"
+  ],
+  "realisateur": "Damien Chazelle",
+  "synopsis": "Une aspirante actrice et un pianiste de jazz tombent amoureux à Los Angeles.",
+  "duree": 128
+},
+{
+  "titre": "The Intouchables",
+  "annee": 2011,
+  "genres": [
+    "Biography",
+    "Comedy",
+    "Drama"
+  ],
+  "note": 8.5,
+  "votes": 900000,
+  "acteurs": [
+    "François Cluzet",
+    "Omar Sy"
+  ],
+  "realisateur": "Olivier Nakache & Éric Toledano",
+  "synopsis": "Un riche tétraplégique engage un aide à domicile d'origine modeste, donnant naissance à une amitié improbable.",
+  "duree": 112
+},
+{
+  "titre": "Inside Out",
+  "annee": 2015,
+  "genres": [
+    "Animation",
+    "Adventure",
+    "Comedy"
+  ],
+  "note": 8.1,
+  "votes": 800000,
+  "acteurs": [
+    "Amy Poehler",
+    "Phyllis Smith"
+  ],
+  "realisateur": "Pete Docter",
+  "synopsis": "Les émotions d'une jeune fille prennent forme et doivent gérer un déménagement difficile.",
+  "duree": 95
+},
+{
+  "titre": "Coco",
+  "annee": 2017,
+  "genres": [
+    "Animation",
+    "Adventure",
+    "Family"
+  ],
+  "note": 8.4,
+  "votes": 600000,
+  "acteurs": [
+    "Anthony Gonzalez",
+    "Gael García Bernal"
+  ],
+  "realisateur": "Lee Unkrich",
+  "synopsis": "Un jeune garçon passionné de musique se retrouve au Pays des Morts pour percer un secret familial.",
+  "duree": 105
+},
+{
+  "titre": "The Big Short",
+  "annee": 2015,
+  "genres": [
+    "Biography",
+    "Comedy",
+    "Drama"
+  ],
+  "note": 7.8,
+  "votes": 500000,
+  "acteurs": [
+    "Christian Bale",
+    "Steve Carell",
+    "Ryan Gosling"
+  ],
+  "realisateur": "Adam McKay",
+  "synopsis": "Plusieurs investisseurs anticipent l'effondrement du marché immobilier américain et parient contre le système.",
+  "duree": 130
+},
+{
+  "titre": "The Grand Budapest Hotel",
+  "annee": 2014,
+  "genres": [
+    "Adventure",
+    "Comedy",
+    "Drama"
+  ],
+  "note": 8.1,
+  "votes": 800000,
+  "acteurs": [
+    "Ralph Fiennes",
+    "Tony Revolori"
+  ],
+  "realisateur": "Wes Anderson",
+  "synopsis": "Un concierge de légende et son jeune lobby boy vivent une série d'aventures rocambolesques.",
+  "duree": 99
+},
+{
+  "titre": "The Imitation Game",
+  "annee": 2014,
+  "genres": [
+    "Biography",
+    "Drama",
+    "War"
+  ],
+  "note": 8,
+  "votes": 700000,
+  "acteurs": [
+    "Benedict Cumberbatch",
+    "Keira Knightley"
+  ],
+  "realisateur": "Morten Tyldum",
+  "synopsis": "Alan Turing tente de casser le code Enigma pendant la Seconde Guerre mondiale.",
+  "duree": 113
+},
+{
+  "titre": "Her",
+  "annee": 2013,
+  "genres": [
+    "Drama",
+    "Romance",
+    "Sci-Fi"
+  ],
+  "note": 8,
+  "votes": 600000,
+  "acteurs": [
+    "Joaquin Phoenix",
+    "Scarlett Johansson"
+  ],
+  "realisateur": "Spike Jonze",
+  "synopsis": "Un homme solitaire tombe amoureux d'un système d'exploitation intelligent.",
+  "duree": 126
+},
+{
+  "titre": "Ex Machina",
+  "annee": 2014,
+  "genres": [
+    "Drama",
+    "Sci-Fi",
+    "Thriller"
+  ],
+  "note": 7.7,
+  "votes": 550000,
+  "acteurs": [
+    "Domhnall Gleeson",
+    "Alicia Vikander",
+    "Oscar Isaac"
+  ],
+  "realisateur": "Alex Garland",
+  "synopsis": "Un programmeur teste les capacités d'une IA humanoïde dans la maison isolée de son créateur.",
+  "duree": 108
+},
+{
+  "titre": "Looper",
+  "annee": 2012,
+  "genres": [
+    "Action",
+    "Sci-Fi",
+    "Thriller"
+  ],
+  "note": 7.4,
+  "votes": 600000,
+  "acteurs": [
+    "Joseph Gordon-Levitt",
+    "Bruce Willis"
+  ],
+  "realisateur": "Rian Johnson",
+  "synopsis": "Un tueur à gages spécialisé dans les voyages temporels doit affronter sa version future.",
+  "duree": 113
+},
+{
+  "titre": "The Prestige of Honor",
+  "annee": 2019,
+  "genres": [
+    "Action",
+    "Drama"
+  ],
+  "note": 6.9,
+  "votes": 45000,
+  "acteurs": [
+    "John Smith",
+    "Jane Doe"
+  ],
+  "realisateur": "Alex Carter",
+  "synopsis": "Un ancien soldat retourne dans sa ville natale pour confronter un gang local.",
+  "duree": 109
+},
+{
+  "titre": "Galactic Frontier",
+  "annee": 2018,
+  "genres": [
+    "Sci-Fi",
+    "Adventure"
+  ],
+  "note": 7.1,
+  "votes": 82000,
+  "acteurs": [
+    "Emily Clark",
+    "Tom Hardy"
+  ],
+  "realisateur": "Sara Miles",
+  "synopsis": "Un équipage d'explorateurs spatiaux découvre un portail menant à une galaxie inconnue.",
+  "duree": 132
+},
+{
+  "titre": "Urban Shadows",
+  "annee": 2016,
+  "genres": [
+    "Crime",
+    "Drama"
+  ],
+  "note": 7.4,
+  "votes": 56000,
+  "acteurs": [
+    "Michael Reed",
+    "Olivia Stone"
+  ],
+  "realisateur": "Liam Walker",
+  "synopsis": "Un policier infiltré tente de démanteler un vaste réseau criminel dans une métropole corrompue.",
+  "duree": 118
+},
+{
+  "titre": "Echoes of Tomorrow",
+  "annee": 2017,
+  "genres": [
+    "Sci-Fi",
+    "Thriller"
+  ],
+  "note": 7.6,
+  "votes": 103000,
+  "acteurs": [
+    "Lisa Turner",
+    "Ryan Cole"
+  ],
+  "realisateur": "Ethan Moore",
+  "synopsis": "Une scientifique découvre qu'un signal venu du futur annonce une catastrophe mondiale.",
+  "duree": 114
+},
+{
+  "titre": "Hidden Truths",
+  "annee": 2013,
+  "genres": [
+    "Drama",
+    "Mystery"
+  ],
+  "note": 7.2,
+  "votes": 89000,
+  "acteurs": [
+    "Karen Miles",
+    "Daniel Frost"
+  ],
+  "realisateur": "Julia Hayes",
+  "synopsis": "Une journaliste enquête sur un scandale politique impliquant la disparition de documents secrets.",
+  "duree": 121
+},
+{
+  "titre": "The Silent City",
+  "annee": 2011,
+  "genres": [
+    "Drama",
+    "Thriller"
+  ],
+  "note": 7,
+  "votes": 62000,
+  "acteurs": [
+    "Robert Hill",
+    "Sophie Lane"
+  ],
+  "realisateur": "Mark Rivers",
+  "synopsis": "Dans une ville frappée par une panne de courant géante, un médecin tente de protéger sa famille.",
+  "duree": 104
+},
+{
+  "titre": "Rising Tides",
+  "annee": 2014,
+  "genres": [
+    "Drama"
+  ],
+  "note": 7.3,
+  "votes": 73000,
+  "acteurs": [
+    "Emma Brooks",
+    "Paul Grant"
+  ],
+  "realisateur": "Irene Scott",
+  "synopsis": "Une petite communauté côtière fait face à la montée des eaux et à des tensions sociales croissantes.",
+  "duree": 119
+},
+{
+  "titre": "Midnight Chase",
+  "annee": 2012,
+  "genres": [
+    "Action",
+    "Thriller"
+  ],
+  "note": 7.1,
+  "votes": 91000,
+  "acteurs": [
+    "Alex Carter",
+    "Nina West"
+  ],
+  "realisateur": "Owen Blake",
+  "synopsis": "Un chauffeur de fuite accepte un dernier coup qui tourne mal, le lançant dans une nuit de cavale.",
+  "duree": 110
+},
+{
+  "titre": "Shadow Protocol",
+  "annee": 2011,
+  "genres": [
+    "Action",
+    "Thriller"
+  ],
+  "note": 7.2,
+  "votes": 98000,
+  "acteurs": [
+    "Ethan Cole",
+    "Mia Clark"
+  ],
+  "realisateur": "Harvey Stone",
+  "synopsis": "Une équipe d'agents doit empêcher une attaque terroriste coordonnée sur plusieurs continents.",
+  "duree": 128
+},
+{
+  "titre": "Neon Nights",
+  "annee": 2016,
+  "genres": [
+    "Crime",
+    "Drama"
+  ],
+  "note": 7.4,
+  "votes": 67000,
+  "acteurs": [
+    "Liam Fox",
+    "Chloe Knight"
+  ],
+  "realisateur": "Darren Cole",
+  "synopsis": "Dans une ville futuriste éclairée au néon, un détective enquête sur une série de disparitions.",
+  "duree": 117
+},
+{
+  "titre": "Frozen Peak",
+  "annee": 2018,
+  "genres": [
+    "Adventure",
+    "Thriller"
+  ],
+  "note": 7.3,
+  "votes": 59000,
+  "acteurs": [
+    "Olivia Reed",
+    "Mark Stone"
+  ],
+  "realisateur": "Helena Cross",
+  "synopsis": "Un groupe d'alpinistes se retrouve piégé sur une montagne pendant une tempête meurtrière.",
+  "duree": 108
+},
+{
+  "titre": "The Last Melody",
+  "annee": 2019,
+  "genres": [
+    "Drama",
+    "Music"
+  ],
+  "note": 7.5,
+  "votes": 52000,
+  "acteurs": [
+    "Sara Lee",
+    "Adam Brooks"
+  ],
+  "realisateur": "Jonas Reed",
+  "synopsis": "Une pianiste prodige tente de surmonter un traumatisme grâce à la musique.",
+  "duree": 112
+},
+{
+  "titre": "The Hidden Galaxy",
+  "annee": 2015,
+  "genres": [
+    "Sci-Fi",
+    "Adventure"
+  ],
+  "note": 7.1,
+  "votes": 87000,
+  "acteurs": [
+    "Lucas Ray",
+    "Nora Blake"
+  ],
+  "realisateur": "Samuel Hart",
+  "synopsis": "Une équipe d'astronomes découvre une galaxie cachée qui pourrait contenir une nouvelle forme de vie.",
+  "duree": 119
+},
+{
+  "titre": "City of Glass",
+  "annee": 2013,
+  "genres": [
+    "Drama",
+    "Mystery"
+  ],
+  "note": 7,
+  "votes": 54000,
+  "acteurs": [
+    "Ethan Ward",
+    "Anna Scott"
+  ],
+  "realisateur": "Paula King",
+  "synopsis": "Un écrivain en panne d'inspiration se retrouve mêlé à une affaire criminelle après avoir trouvé un carnet mystérieux.",
+  "duree": 106
+},
+{
+  "titre": "The Last Stand",
+  "annee": 2012,
+  "genres": [
+    "Action"
+  ],
+  "note": 6.8,
+  "votes": 51000,
+  "acteurs": [
+    "John Cole",
+    "Lisa Hart"
+  ],
+  "realisateur": "Greg Miles",
+  "synopsis": "Un shérif d'une petite ville tente d'arrêter un baron de la drogue en fuite.",
+  "duree": 107
+},
+{
+  "titre": "Echo Valley",
+  "annee": 2011,
+  "genres": [
+    "Drama"
+  ],
+  "note": 7.1,
+  "votes": 47000,
+  "acteurs": [
+    "Mia Stone",
+    "Daniel Reed"
+  ],
+  "realisateur": "Lauren Hayes",
+  "synopsis": "Une famille rurale fait face à la fermeture de leur ferme et à des tensions internes.",
+  "duree": 114
+},
+{
+  "titre": "Steel Hearts",
+  "annee": 2014,
+  "genres": [
+    "Action",
+    "Drama"
+  ],
+  "note": 7.2,
+  "votes": 69000,
+  "acteurs": [
+    "Ryan Clark",
+    "Sophie Hill"
+  ],
+  "realisateur": "Patrick Noble",
+  "synopsis": "Deux frères soldats se retrouvent dans des camps opposés lors d'un conflit civil.",
+  "duree": 121
+},
+{
+  "titre": "The Quantum Paradox",
+  "annee": 2016,
+  "genres": [
+    "Sci-Fi",
+    "Thriller"
+  ],
+  "note": 7.6,
+  "votes": 99000,
+  "acteurs": [
+    "Alan Pierce",
+    "Julia Snow"
+  ],
+  "realisateur": "Nate Carter",
+  "synopsis": "Un physicien découvre un moyen de se dédoubler dans des réalités parallèles, avec des conséquences imprévisibles.",
+  "duree": 116
+},
+{
+  "titre": "Digital Dreams",
+  "annee": 2018,
+  "genres": [
+    "Sci-Fi",
+    "Drama"
+  ],
+  "note": 7.3,
+  "votes": 76000,
+  "acteurs": [
+    "Chloe Lane",
+    "Ethan Frost"
+  ],
+  "realisateur": "Iris Monroe",
+  "synopsis": "Une conceptrice de mondes virtuels se perd dans son propre univers numérique.",
+  "duree": 118
+},
+{
+  "titre": "The Silent Code",
+  "annee": 2019,
+  "genres": [
+    "Crime",
+    "Thriller"
+  ],
+  "note": 7.4,
+  "votes": 88000,
+  "acteurs": [
+    "Mark Hale",
+    "Isla Reed"
+  ],
+  "realisateur": "Simon Blake",
+  "synopsis": "Un cryptanalyste découvre un message caché dans les communications d'un cartel.",
+  "duree": 111
+},
+{
+  "titre": "The Edge of Silence",
+  "annee": 2017,
+  "genres": [
+    "Drama",
+    "Thriller"
+  ],
+  "note": 7.3,
+  "votes": 72000,
+  "acteurs": [
+    "Rebecca Gray",
+    "Tom Lee"
+  ],
+  "realisateur": "Ava Walker",
+  "synopsis": "Une analyste financière découvre une fraude massive et devient la cible de ses employeurs.",
+  "duree": 119
+},
+{
+  "titre": "Rogue Horizon",
+  "annee": 2015,
+  "genres": [
+    "Action",
+    "Sci-Fi"
+  ],
+  "note": 7.2,
+  "votes": 83000,
+  "acteurs": [
+    "Jack Rivers",
+    "Elena Frost"
+  ],
+  "realisateur": "Dylan Ross",
+  "synopsis": "Un pilote rebelle et son équipage affrontent une corporation spatiale tyrannique.",
+  "duree": 122
+},
+{
+  "titre": "The Final Algorithm",
+  "annee": 2018,
+  "genres": [
+    "Sci-Fi",
+    "Thriller"
+  ],
+  "note": 7.5,
+  "votes": 91000,
+  "acteurs": [
+    "Oliver King",
+    "Hannah Stone"
+  ],
+  "realisateur": "Chad Miller",
+  "synopsis": "Une IA avancée prend le contrôle d'un réseau financier mondial, forçant son créateur à l'arrêter.",
+  "duree": 118
+},
+{
+  "titre": "Shattered Lines",
+  "annee": 2013,
+  "genres": [
+    "Drama",
+    "Crime"
+  ],
+  "note": 7.1,
+  "votes": 56000,
+  "acteurs": [
+    "Ian Clark",
+    "Zoe Hill"
+  ],
+  "realisateur": "Timothy Scott",
+  "synopsis": "La vie de plusieurs inconnus s'entrecroise après un braquage qui tourne mal.",
+  "duree": 112
+},
+{
+  "titre": "The Crystal Sea",
+  "annee": 2012,
+  "genres": [
+    "Adventure",
+    "Family"
+  ],
+  "note": 7,
+  "votes": 48000,
+  "acteurs": [
+    "Lily Brooks",
+    "Sam Carter"
+  ],
+  "realisateur": "Holly Reed",
+  "synopsis": "Deux enfants partent en mer à la recherche d'un trésor légendaire laissé par leur grand-père.",
+  "duree": 104
+}]
+2.db.films.find({
+$or:[
+  {genres : "Action"},
+  {genres : "Sci-Fi"}
+]
+})
+
+[{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13dc"
+  },
+  "titre": "Inception",
+  "annee": 2010,
+  "genres": [
+    "Action",
+    "Sci-Fi",
+    "Thriller"
+  ],
+  "note": 8.8,
+  "votes": 2100000,
+  "acteurs": [
+    "Leonardo DiCaprio",
+    "Joseph Gordon-Levitt",
+    "Elliot Page"
+  ],
+  "realisateur": "Christopher Nolan",
+  "synopsis": "Un voleur spécialisé dans l'extraction de secrets via les rêves est chargé d'implanter une idée dans l'esprit d'un héritier.",
+  "duree": 148
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13dd"
+  },
+  "titre": "The Dark Knight",
+  "annee": 2008,
+  "genres": [
+    "Action",
+    "Crime",
+    "Drama"
+  ],
+  "note": 9,
+  "votes": 2800000,
+  "acteurs": [
+    "Christian Bale",
+    "Heath Ledger",
+    "Aaron Eckhart"
+  ],
+  "realisateur": "Christopher Nolan",
+  "synopsis": "Batman affronte le Joker, un criminel anarchiste qui plonge Gotham dans le chaos.",
+  "duree": 152
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13de"
+  },
+  "titre": "The Dark Knight Rises",
+  "annee": 2012,
+  "genres": [
+    "Action",
+    "Thriller"
+  ],
+  "note": 8.4,
+  "votes": 1700000,
+  "acteurs": [
+    "Christian Bale",
+    "Tom Hardy",
+    "Anne Hathaway"
+  ],
+  "realisateur": "Christopher Nolan",
+  "synopsis": "Huit ans après la chute du Joker, Batman doit revenir pour affronter Bane, une nouvelle menace pour Gotham.",
+  "duree": 164
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13df"
+  },
+  "titre": "Interstellar",
+  "annee": 2014,
+  "genres": [
+    "Adventure",
+    "Drama",
+    "Sci-Fi"
+  ],
+  "note": 8.7,
+  "votes": 2100000,
+  "acteurs": [
+    "Matthew McConaughey",
+    "Anne Hathaway",
+    "Jessica Chastain"
+  ],
+  "realisateur": "Christopher Nolan",
+  "synopsis": "Une équipe d'astronautes voyage à travers un trou de ver pour trouver une nouvelle planète habitable.",
+  "duree": 169
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13e0"
+  },
+  "titre": "The Matrix",
+  "annee": 1999,
+  "genres": [
+    "Action",
+    "Sci-Fi"
+  ],
+  "note": 8.7,
+  "votes": 2100000,
+  "acteurs": [
+    "Keanu Reeves",
+    "Laurence Fishburne",
+    "Carrie-Anne Moss"
+  ],
+  "realisateur": "Lana Wachowski & Lilly Wachowski",
+  "synopsis": "Un hacker découvre que la réalité n'est qu'une simulation créée par des machines.",
+  "duree": 136
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13e1"
+  },
+  "titre": "The Matrix Reloaded",
+  "annee": 2003,
+  "genres": [
+    "Action",
+    "Sci-Fi"
+  ],
+  "note": 7.2,
+  "votes": 650000,
+  "acteurs": [
+    "Keanu Reeves",
+    "Laurence Fishburne",
+    "Carrie-Anne Moss"
+  ],
+  "realisateur": "Lana Wachowski & Lilly Wachowski",
+  "synopsis": "Neo poursuit la lutte contre les machines et découvre l'étendue de ses pouvoirs.",
+  "duree": 138
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13e2"
+  },
+  "titre": "The Matrix Revolutions",
+  "annee": 2003,
+  "genres": [
+    "Action",
+    "Sci-Fi"
+  ],
+  "note": 6.8,
+  "votes": 600000,
+  "acteurs": [
+    "Keanu Reeves",
+    "Laurence Fishburne",
+    "Carrie-Anne Moss"
+  ],
+  "realisateur": "Lana Wachowski & Lilly Wachowski",
+  "synopsis": "L'ultime confrontation entre Neo et les machines décide du destin de l'humanité.",
+  "duree": 129
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13e3"
+  },
+  "titre": "The Avengers",
+  "annee": 2012,
+  "genres": [
+    "Action",
+    "Sci-Fi",
+    "Adventure"
+  ],
+  "note": 8,
+  "votes": 1400000,
+  "acteurs": [
+    "Robert Downey Jr.",
+    "Chris Evans",
+    "Scarlett Johansson"
+  ],
+  "realisateur": "Joss Whedon",
+  "synopsis": "Les super-héros de Marvel s'unissent pour empêcher Loki d'envahir la Terre.",
+  "duree": 143
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13e4"
+  },
+  "titre": "Avengers: Age of Ultron",
+  "annee": 2015,
+  "genres": [
+    "Action",
+    "Sci-Fi"
+  ],
+  "note": 7.3,
+  "votes": 900000,
+  "acteurs": [
+    "Robert Downey Jr.",
+    "Chris Evans",
+    "Mark Ruffalo"
+  ],
+  "realisateur": "Joss Whedon",
+  "synopsis": "Les Avengers affrontent Ultron, une IA incontrôlable créée pour protéger le monde.",
+  "duree": 141
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13e5"
+  },
+  "titre": "Avengers: Infinity War",
+  "annee": 2018,
+  "genres": [
+    "Action",
+    "Sci-Fi",
+    "Adventure"
+  ],
+  "note": 8.4,
+  "votes": 1200000,
+  "acteurs": [
+    "Robert Downey Jr.",
+    "Chris Hemsworth",
+    "Josh Brolin"
+  ],
+  "realisateur": "Anthony Russo & Joe Russo",
+  "synopsis": "Les Avengers tentent d'arrêter Thanos avant qu'il ne réunisse toutes les Pierres d'Infinité.",
+  "duree": 149
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13e6"
+  },
+  "titre": "Avengers: Endgame",
+  "annee": 2019,
+  "genres": [
+    "Action",
+    "Sci-Fi",
+    "Drama"
+  ],
+  "note": 8.4,
+  "votes": 1400000,
+  "acteurs": [
+    "Robert Downey Jr.",
+    "Chris Evans",
+    "Scarlett Johansson"
+  ],
+  "realisateur": "Anthony Russo & Joe Russo",
+  "synopsis": "Les survivants du Snap se rassemblent pour inverser les actions de Thanos.",
+  "duree": 181
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13f0"
+  },
+  "titre": "The Hobbit: The Battle of the Five Armies",
+  "annee": 2014,
+  "genres": [
+    "Adventure",
+    "Fantasy",
+    "Action"
+  ],
+  "note": 7.4,
+  "votes": 700000,
+  "acteurs": [
+    "Martin Freeman",
+    "Ian McKellen",
+    "Luke Evans"
+  ],
+  "realisateur": "Peter Jackson",
+  "synopsis": "Les forces de la Terre du Milieu convergent pour une bataille décisive autour de l'or d'Erebor.",
+  "duree": 144
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13f7"
+  },
+  "titre": "Mad Max: Fury Road",
+  "annee": 2015,
+  "genres": [
+    "Action",
+    "Adventure",
+    "Sci-Fi"
+  ],
+  "note": 8.1,
+  "votes": 1100000,
+  "acteurs": [
+    "Tom Hardy",
+    "Charlize Theron",
+    "Nicholas Hoult"
+  ],
+  "realisateur": "George Miller",
+  "synopsis": "Dans un désert post-apocalyptique, une guerrière se rebelle contre un tyran avec l'aide de Max.",
+  "duree": 120
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13f8"
+  },
+  "titre": "Edge of Tomorrow",
+  "annee": 2014,
+  "genres": [
+    "Action",
+    "Sci-Fi"
+  ],
+  "note": 7.9,
+  "votes": 750000,
+  "acteurs": [
+    "Tom Cruise",
+    "Emily Blunt",
+    "Bill Paxton"
+  ],
+  "realisateur": "Doug Liman",
+  "synopsis": "Un soldat revit la même journée de bataille contre des extraterrestres, gagnant en compétences à chaque boucle.",
+  "duree": 113
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13f9"
+  },
+  "titre": "Gravity",
+  "annee": 2013,
+  "genres": [
+    "Drama",
+    "Sci-Fi",
+    "Thriller"
+  ],
+  "note": 7.7,
+  "votes": 850000,
+  "acteurs": [
+    "Sandra Bullock",
+    "George Clooney"
+  ],
+  "realisateur": "Alfonso Cuarón",
+  "synopsis": "Deux astronautes luttent pour survivre après la destruction de leur navette spatiale.",
+  "duree": 91
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13fa"
+  },
+  "titre": "The Martian",
+  "annee": 2015,
+  "genres": [
+    "Adventure",
+    "Drama",
+    "Sci-Fi"
+  ],
+  "note": 8,
+  "votes": 900000,
+  "acteurs": [
+    "Matt Damon",
+    "Jessica Chastain",
+    "Chiwetel Ejiofor"
+  ],
+  "realisateur": "Ridley Scott",
+  "synopsis": "Un astronaute laissé pour mort sur Mars tente de survivre en cultivant de la nourriture et en contactant la Terre.",
+  "duree": 144
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13fb"
+  },
+  "titre": "Arrival",
+  "annee": 2016,
+  "genres": [
+    "Drama",
+    "Sci-Fi"
+  ],
+  "note": 7.9,
+  "votes": 750000,
+  "acteurs": [
+    "Amy Adams",
+    "Jeremy Renner",
+    "Forest Whitaker"
+  ],
+  "realisateur": "Denis Villeneuve",
+  "synopsis": "Une linguiste est chargée de communiquer avec des extraterrestres arrivés sur Terre.",
+  "duree": 116
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13fc"
+  },
+  "titre": "Blade Runner 2049",
+  "annee": 2017,
+  "genres": [
+    "Sci-Fi",
+    "Drama"
+  ],
+  "note": 8,
+  "votes": 600000,
+  "acteurs": [
+    "Ryan Gosling",
+    "Harrison Ford",
+    "Ana de Armas"
+  ],
+  "realisateur": "Denis Villeneuve",
+  "synopsis": "Un blade runner découvre un secret qui pourrait plonger ce qui reste de la société dans le chaos.",
+  "duree": 164
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13fd"
+  },
+  "titre": "The Prestige",
+  "annee": 2006,
+  "genres": [
+    "Drama",
+    "Mystery",
+    "Sci-Fi"
+  ],
+  "note": 8.5,
+  "votes": 1400000,
+  "acteurs": [
+    "Christian Bale",
+    "Hugh Jackman",
+    "Scarlett Johansson"
+  ],
+  "realisateur": "Christopher Nolan",
+  "synopsis": "Deux magiciens rivaux se livrent une guerre d'illusions qui tourne à l'obsession.",
+  "duree": 130
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1406"
+  },
+  "titre": "Gladiator",
+  "annee": 2000,
+  "genres": [
+    "Action",
+    "Adventure",
+    "Drama"
+  ],
+  "note": 8.5,
+  "votes": 1700000,
+  "acteurs": [
+    "Russell Crowe",
+    "Joaquin Phoenix"
+  ],
+  "realisateur": "Ridley Scott",
+  "synopsis": "Un général romain trahi devient gladiateur et cherche à se venger de l'empereur.",
+  "duree": 155
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a140c"
+  },
+  "titre": "The Incredibles",
+  "annee": 2004,
+  "genres": [
+    "Animation",
+    "Action",
+    "Adventure"
+  ],
+  "note": 8,
+  "votes": 800000,
+  "acteurs": [
+    "Craig T. Nelson",
+    "Holly Hunter"
+  ],
+  "realisateur": "Brad Bird",
+  "synopsis": "Une famille de super-héros à la retraite reprend du service pour vaincre un nouveau méchant.",
+  "duree": 115
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1414"
+  },
+  "titre": "Her",
+  "annee": 2013,
+  "genres": [
+    "Drama",
+    "Romance",
+    "Sci-Fi"
+  ],
+  "note": 8,
+  "votes": 600000,
+  "acteurs": [
+    "Joaquin Phoenix",
+    "Scarlett Johansson"
+  ],
+  "realisateur": "Spike Jonze",
+  "synopsis": "Un homme solitaire tombe amoureux d'un système d'exploitation intelligent.",
+  "duree": 126
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1415"
+  },
+  "titre": "Ex Machina",
+  "annee": 2014,
+  "genres": [
+    "Drama",
+    "Sci-Fi",
+    "Thriller"
+  ],
+  "note": 7.7,
+  "votes": 550000,
+  "acteurs": [
+    "Domhnall Gleeson",
+    "Alicia Vikander",
+    "Oscar Isaac"
+  ],
+  "realisateur": "Alex Garland",
+  "synopsis": "Un programmeur teste les capacités d'une IA humanoïde dans la maison isolée de son créateur.",
+  "duree": 108
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1416"
+  },
+  "titre": "Looper",
+  "annee": 2012,
+  "genres": [
+    "Action",
+    "Sci-Fi",
+    "Thriller"
+  ],
+  "note": 7.4,
+  "votes": 600000,
+  "acteurs": [
+    "Joseph Gordon-Levitt",
+    "Bruce Willis"
+  ],
+  "realisateur": "Rian Johnson",
+  "synopsis": "Un tueur à gages spécialisé dans les voyages temporels doit affronter sa version future.",
+  "duree": 113
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a141a"
+  },
+  "titre": "The Prestige of Honor",
+  "annee": 2019,
+  "genres": [
+    "Action",
+    "Drama"
+  ],
+  "note": 6.9,
+  "votes": 45000,
+  "acteurs": [
+    "John Smith",
+    "Jane Doe"
+  ],
+  "realisateur": "Alex Carter",
+  "synopsis": "Un ancien soldat retourne dans sa ville natale pour confronter un gang local.",
+  "duree": 109
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a141b"
+  },
+  "titre": "Galactic Frontier",
+  "annee": 2018,
+  "genres": [
+    "Sci-Fi",
+    "Adventure"
+  ],
+  "note": 7.1,
+  "votes": 82000,
+  "acteurs": [
+    "Emily Clark",
+    "Tom Hardy"
+  ],
+  "realisateur": "Sara Miles",
+  "synopsis": "Un équipage d'explorateurs spatiaux découvre un portail menant à une galaxie inconnue.",
+  "duree": 132
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a141d"
+  },
+  "titre": "The Last Horizon",
+  "annee": 2020,
+  "genres": [
+    "Action",
+    "Sci-Fi"
+  ],
+  "note": 7.9,
+  "votes": 125000,
+  "acteurs": [
+    "Chris Vale",
+    "Anna Rivers"
+  ],
+  "realisateur": "Nora Bennett",
+  "synopsis": "Des pilotes d'élite défendent la Terre contre une flotte extraterrestre approchant de la frontière solaire.",
+  "duree": 130
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a141e"
+  },
+  "titre": "Echoes of Tomorrow",
+  "annee": 2017,
+  "genres": [
+    "Sci-Fi",
+    "Thriller"
+  ],
+  "note": 7.6,
+  "votes": 103000,
+  "acteurs": [
+    "Lisa Turner",
+    "Ryan Cole"
+  ],
+  "realisateur": "Ethan Moore",
+  "synopsis": "Une scientifique découvre qu'un signal venu du futur annonce une catastrophe mondiale.",
+  "duree": 114
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1422"
+  },
+  "titre": "Midnight Chase",
+  "annee": 2012,
+  "genres": [
+    "Action",
+    "Thriller"
+  ],
+  "note": 7.1,
+  "votes": 91000,
+  "acteurs": [
+    "Alex Carter",
+    "Nina West"
+  ],
+  "realisateur": "Owen Blake",
+  "synopsis": "Un chauffeur de fuite accepte un dernier coup qui tourne mal, le lançant dans une nuit de cavale.",
+  "duree": 110
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1423"
+  },
+  "titre": "The Iron Code",
+  "annee": 2010,
+  "genres": [
+    "Action",
+    "Crime"
+  ],
+  "note": 7,
+  "votes": 64000,
+  "acteurs": [
+    "Victor Hale",
+    "Megan Ross"
+  ],
+  "realisateur": "Colin Price",
+  "synopsis": "Un ancien hacker reprend du service pour déjouer une cyberattaque mondiale.",
+  "duree": 102
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1425"
+  },
+  "titre": "Crimson Skies",
+  "annee": 2005,
+  "genres": [
+    "Action",
+    "Adventure"
+  ],
+  "note": 7.1,
+  "votes": 49000,
+  "acteurs": [
+    "Jake Turner",
+    "Elena Cruz"
+  ],
+  "realisateur": "Victor Hayes",
+  "synopsis": "Des pilotes mercenaires parcourent un monde aérien fracturé par la guerre.",
+  "duree": 124
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1427"
+  },
+  "titre": "Shadow Protocol",
+  "annee": 2011,
+  "genres": [
+    "Action",
+    "Thriller"
+  ],
+  "note": 7.2,
+  "votes": 98000,
+  "acteurs": [
+    "Ethan Cole",
+    "Mia Clark"
+  ],
+  "realisateur": "Harvey Stone",
+  "synopsis": "Une équipe d'agents doit empêcher une attaque terroriste coordonnée sur plusieurs continents.",
+  "duree": 128
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a142b"
+  },
+  "titre": "Tomorrow's Legacy",
+  "annee": 2020,
+  "genres": [
+    "Sci-Fi",
+    "Drama"
+  ],
+  "note": 7.8,
+  "votes": 101000,
+  "acteurs": [
+    "Noah Grant",
+    "Emily Shaw"
+  ],
+  "realisateur": "Kara Lewis",
+  "synopsis": "Dans un futur proche, un scientifique doit choisir entre sauver sa famille ou le monde avec son invention.",
+  "duree": 127
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a142c"
+  },
+  "titre": "The Hidden Galaxy",
+  "annee": 2015,
+  "genres": [
+    "Sci-Fi",
+    "Adventure"
+  ],
+  "note": 7.1,
+  "votes": 87000,
+  "acteurs": [
+    "Lucas Ray",
+    "Nora Blake"
+  ],
+  "realisateur": "Samuel Hart",
+  "synopsis": "Une équipe d'astronomes découvre une galaxie cachée qui pourrait contenir une nouvelle forme de vie.",
+  "duree": 119
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a142e"
+  },
+  "titre": "The Last Stand",
+  "annee": 2012,
+  "genres": [
+    "Action"
+  ],
+  "note": 6.8,
+  "votes": 51000,
+  "acteurs": [
+    "John Cole",
+    "Lisa Hart"
+  ],
+  "realisateur": "Greg Miles",
+  "synopsis": "Un shérif d'une petite ville tente d'arrêter un baron de la drogue en fuite.",
+  "duree": 107
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1430"
+  },
+  "titre": "Steel Hearts",
+  "annee": 2014,
+  "genres": [
+    "Action",
+    "Drama"
+  ],
+  "note": 7.2,
+  "votes": 69000,
+  "acteurs": [
+    "Ryan Clark",
+    "Sophie Hill"
+  ],
+  "realisateur": "Patrick Noble",
+  "synopsis": "Deux frères soldats se retrouvent dans des camps opposés lors d'un conflit civil.",
+  "duree": 121
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1431"
+  },
+  "titre": "The Quantum Paradox",
+  "annee": 2016,
+  "genres": [
+    "Sci-Fi",
+    "Thriller"
+  ],
+  "note": 7.6,
+  "votes": 99000,
+  "acteurs": [
+    "Alan Pierce",
+    "Julia Snow"
+  ],
+  "realisateur": "Nate Carter",
+  "synopsis": "Un physicien découvre un moyen de se dédoubler dans des réalités parallèles, avec des conséquences imprévisibles.",
+  "duree": 116
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1432"
+  },
+  "titre": "Digital Dreams",
+  "annee": 2018,
+  "genres": [
+    "Sci-Fi",
+    "Drama"
+  ],
+  "note": 7.3,
+  "votes": 76000,
+  "acteurs": [
+    "Chloe Lane",
+    "Ethan Frost"
+  ],
+  "realisateur": "Iris Monroe",
+  "synopsis": "Une conceptrice de mondes virtuels se perd dans son propre univers numérique.",
+  "duree": 118
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1434"
+  },
+  "titre": "Hidden Signals",
+  "annee": 2020,
+  "genres": [
+    "Sci-Fi",
+    "Mystery"
+  ],
+  "note": 7.7,
+  "votes": 99000,
+  "acteurs": [
+    "Nina Cole",
+    "Oscar Ward"
+  ],
+  "realisateur": "Mason Ford",
+  "synopsis": "Des signaux radio inexpliqués bouleversent la vie d'une ingénieure en télécommunications.",
+  "duree": 113
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1436"
+  },
+  "titre": "Rogue Horizon",
+  "annee": 2015,
+  "genres": [
+    "Action",
+    "Sci-Fi"
+  ],
+  "note": 7.2,
+  "votes": 83000,
+  "acteurs": [
+    "Jack Rivers",
+    "Elena Frost"
+  ],
+  "realisateur": "Dylan Ross",
+  "synopsis": "Un pilote rebelle et son équipage affrontent une corporation spatiale tyrannique.",
+  "duree": 122
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1437"
+  },
+  "titre": "The Final Algorithm",
+  "annee": 2018,
+  "genres": [
+    "Sci-Fi",
+    "Thriller"
+  ],
+  "note": 7.5,
+  "votes": 91000,
+  "acteurs": [
+    "Oliver King",
+    "Hannah Stone"
+  ],
+  "realisateur": "Chad Miller",
+  "synopsis": "Une IA avancée prend le contrôle d'un réseau financier mondial, forçant son créateur à l'arrêter.",
+  "duree": 118
+}]
+3. db.films.find({
+  $and:[
+              { note : { $gte: 8 },  
+            	 votes : { $gte: 100000}}
+	 ]
+} )
+
+[{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13dc"
+  },
+  "titre": "Inception",
+  "annee": 2010,
+  "genres": [
+    "Action",
+    "Sci-Fi",
+    "Thriller"
+  ],
+  "note": 8.8,
+  "votes": 2100000,
+  "acteurs": [
+    "Leonardo DiCaprio",
+    "Joseph Gordon-Levitt",
+    "Elliot Page"
+  ],
+  "realisateur": "Christopher Nolan",
+  "synopsis": "Un voleur spécialisé dans l'extraction de secrets via les rêves est chargé d'implanter une idée dans l'esprit d'un héritier.",
+  "duree": 148
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13dd"
+  },
+  "titre": "The Dark Knight",
+  "annee": 2008,
+  "genres": [
+    "Action",
+    "Crime",
+    "Drama"
+  ],
+  "note": 9,
+  "votes": 2800000,
+  "acteurs": [
+    "Christian Bale",
+    "Heath Ledger",
+    "Aaron Eckhart"
+  ],
+  "realisateur": "Christopher Nolan",
+  "synopsis": "Batman affronte le Joker, un criminel anarchiste qui plonge Gotham dans le chaos.",
+  "duree": 152
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13de"
+  },
+  "titre": "The Dark Knight Rises",
+  "annee": 2012,
+  "genres": [
+    "Action",
+    "Thriller"
+  ],
+  "note": 8.4,
+  "votes": 1700000,
+  "acteurs": [
+    "Christian Bale",
+    "Tom Hardy",
+    "Anne Hathaway"
+  ],
+  "realisateur": "Christopher Nolan",
+  "synopsis": "Huit ans après la chute du Joker, Batman doit revenir pour affronter Bane, une nouvelle menace pour Gotham.",
+  "duree": 164
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13df"
+  },
+  "titre": "Interstellar",
+  "annee": 2014,
+  "genres": [
+    "Adventure",
+    "Drama",
+    "Sci-Fi"
+  ],
+  "note": 8.7,
+  "votes": 2100000,
+  "acteurs": [
+    "Matthew McConaughey",
+    "Anne Hathaway",
+    "Jessica Chastain"
+  ],
+  "realisateur": "Christopher Nolan",
+  "synopsis": "Une équipe d'astronautes voyage à travers un trou de ver pour trouver une nouvelle planète habitable.",
+  "duree": 169
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13e0"
+  },
+  "titre": "The Matrix",
+  "annee": 1999,
+  "genres": [
+    "Action",
+    "Sci-Fi"
+  ],
+  "note": 8.7,
+  "votes": 2100000,
+  "acteurs": [
+    "Keanu Reeves",
+    "Laurence Fishburne",
+    "Carrie-Anne Moss"
+  ],
+  "realisateur": "Lana Wachowski & Lilly Wachowski",
+  "synopsis": "Un hacker découvre que la réalité n'est qu'une simulation créée par des machines.",
+  "duree": 136
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13e3"
+  },
+  "titre": "The Avengers",
+  "annee": 2012,
+  "genres": [
+    "Action",
+    "Sci-Fi",
+    "Adventure"
+  ],
+  "note": 8,
+  "votes": 1400000,
+  "acteurs": [
+    "Robert Downey Jr.",
+    "Chris Evans",
+    "Scarlett Johansson"
+  ],
+  "realisateur": "Joss Whedon",
+  "synopsis": "Les super-héros de Marvel s'unissent pour empêcher Loki d'envahir la Terre.",
+  "duree": 143
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13e5"
+  },
+  "titre": "Avengers: Infinity War",
+  "annee": 2018,
+  "genres": [
+    "Action",
+    "Sci-Fi",
+    "Adventure"
+  ],
+  "note": 8.4,
+  "votes": 1200000,
+  "acteurs": [
+    "Robert Downey Jr.",
+    "Chris Hemsworth",
+    "Josh Brolin"
+  ],
+  "realisateur": "Anthony Russo & Joe Russo",
+  "synopsis": "Les Avengers tentent d'arrêter Thanos avant qu'il ne réunisse toutes les Pierres d'Infinité.",
+  "duree": 149
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13e6"
+  },
+  "titre": "Avengers: Endgame",
+  "annee": 2019,
+  "genres": [
+    "Action",
+    "Sci-Fi",
+    "Drama"
+  ],
+  "note": 8.4,
+  "votes": 1400000,
+  "acteurs": [
+    "Robert Downey Jr.",
+    "Chris Evans",
+    "Scarlett Johansson"
+  ],
+  "realisateur": "Anthony Russo & Joe Russo",
+  "synopsis": "Les survivants du Snap se rassemblent pour inverser les actions de Thanos.",
+  "duree": 181
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13e7"
+  },
+  "titre": "The Shawshank Redemption",
+  "annee": 1994,
+  "genres": [
+    "Drama"
+  ],
+  "note": 9.3,
+  "votes": 2800000,
+  "acteurs": [
+    "Tim Robbins",
+    "Morgan Freeman"
+  ],
+  "realisateur": "Frank Darabont",
+  "synopsis": "Un banquier condamné à tort tisse une amitié profonde avec un codétenu et prépare sa liberté.",
+  "duree": 142
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13e8"
+  },
+  "titre": "The Godfather",
+  "annee": 1972,
+  "genres": [
+    "Crime",
+    "Drama"
+  ],
+  "note": 9.2,
+  "votes": 2000000,
+  "acteurs": [
+    "Marlon Brando",
+    "Al Pacino",
+    "James Caan"
+  ],
+  "realisateur": "Francis Ford Coppola",
+  "synopsis": "Chronique de la famille mafieuse Corleone et de la montée en puissance de Michael.",
+  "duree": 175
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13e9"
+  },
+  "titre": "The Godfather: Part II",
+  "annee": 1974,
+  "genres": [
+    "Crime",
+    "Drama"
+  ],
+  "note": 9,
+  "votes": 1400000,
+  "acteurs": [
+    "Al Pacino",
+    "Robert De Niro",
+    "Robert Duvall"
+  ],
+  "realisateur": "Francis Ford Coppola",
+  "synopsis": "Suite de la saga Corleone, entre l'ascension de Michael et les origines de Vito.",
+  "duree": 202
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13ea"
+  },
+  "titre": "Pulp Fiction",
+  "annee": 1994,
+  "genres": [
+    "Crime",
+    "Drama"
+  ],
+  "note": 8.9,
+  "votes": 2200000,
+  "acteurs": [
+    "John Travolta",
+    "Samuel L. Jackson",
+    "Uma Thurman"
+  ],
+  "realisateur": "Quentin Tarantino",
+  "synopsis": "Des histoires criminelles entremêlées à Los Angeles, racontées de façon non linéaire.",
+  "duree": 154
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13eb"
+  },
+  "titre": "The Lord of the Rings: The Fellowship of the Ring",
+  "annee": 2001,
+  "genres": [
+    "Adventure",
+    "Fantasy"
+  ],
+  "note": 8.8,
+  "votes": 2000000,
+  "acteurs": [
+    "Elijah Wood",
+    "Ian McKellen",
+    "Orlando Bloom"
+  ],
+  "realisateur": "Peter Jackson",
+  "synopsis": "Un hobbit hérite d'un anneau maléfique et entame un voyage pour le détruire.",
+  "duree": 178
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13ec"
+  },
+  "titre": "The Lord of the Rings: The Two Towers",
+  "annee": 2002,
+  "genres": [
+    "Adventure",
+    "Fantasy"
+  ],
+  "note": 8.8,
+  "votes": 1900000,
+  "acteurs": [
+    "Elijah Wood",
+    "Ian McKellen",
+    "Viggo Mortensen"
+  ],
+  "realisateur": "Peter Jackson",
+  "synopsis": "La Communauté est divisée alors que les forces de Sauron se préparent à la guerre.",
+  "duree": 179
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13ed"
+  },
+  "titre": "The Lord of the Rings: The Return of the King",
+  "annee": 2003,
+  "genres": [
+    "Adventure",
+    "Fantasy"
+  ],
+  "note": 9,
+  "votes": 2100000,
+  "acteurs": [
+    "Elijah Wood",
+    "Viggo Mortensen",
+    "Ian McKellen"
+  ],
+  "realisateur": "Peter Jackson",
+  "synopsis": "La bataille finale pour la Terre du Milieu se joue alors que Frodon approche du Mordor.",
+  "duree": 201
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13f2"
+  },
+  "titre": "The Revenant",
+  "annee": 2015,
+  "genres": [
+    "Adventure",
+    "Drama"
+  ],
+  "note": 8,
+  "votes": 800000,
+  "acteurs": [
+    "Leonardo DiCaprio",
+    "Tom Hardy",
+    "Domhnall Gleeson"
+  ],
+  "realisateur": "Alejandro G. Iñárritu",
+  "synopsis": "Un trappeur laissé pour mort cherche à survivre et à se venger dans une nature hostile.",
+  "duree": 156
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13f3"
+  },
+  "titre": "Shutter Island",
+  "annee": 2010,
+  "genres": [
+    "Mystery",
+    "Thriller"
+  ],
+  "note": 8.2,
+  "votes": 1500000,
+  "acteurs": [
+    "Leonardo DiCaprio",
+    "Mark Ruffalo",
+    "Ben Kingsley"
+  ],
+  "realisateur": "Martin Scorsese",
+  "synopsis": "Deux marshals enquêtent sur la disparition d'une patiente dans un hôpital psychiatrique isolé.",
+  "duree": 138
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13f4"
+  },
+  "titre": "The Wolf of Wall Street",
+  "annee": 2013,
+  "genres": [
+    "Biography",
+    "Crime",
+    "Drama"
+  ],
+  "note": 8.2,
+  "votes": 1500000,
+  "acteurs": [
+    "Leonardo DiCaprio",
+    "Jonah Hill",
+    "Margot Robbie"
+  ],
+  "realisateur": "Martin Scorsese",
+  "synopsis": "L'ascension et la chute d'un courtier sans scrupules dans la finance américaine.",
+  "duree": 180
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13f5"
+  },
+  "titre": "Django Unchained",
+  "annee": 2012,
+  "genres": [
+    "Drama",
+    "Western"
+  ],
+  "note": 8.4,
+  "votes": 1600000,
+  "acteurs": [
+    "Jamie Foxx",
+    "Christoph Waltz",
+    "Leonardo DiCaprio"
+  ],
+  "realisateur": "Quentin Tarantino",
+  "synopsis": "Un esclave affranchi s'allie à un chasseur de primes pour libérer sa femme d'un plantationnaire cruel.",
+  "duree": 165
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13f6"
+  },
+  "titre": "The Departed",
+  "annee": 2006,
+  "genres": [
+    "Crime",
+    "Drama",
+    "Thriller"
+  ],
+  "note": 8.5,
+  "votes": 1400000,
+  "acteurs": [
+    "Leonardo DiCaprio",
+    "Matt Damon",
+    "Jack Nicholson"
+  ],
+  "realisateur": "Martin Scorsese",
+  "synopsis": "Un flic infiltré et une taupe dans la police jouent au chat et à la souris au sein de la mafia.",
+  "duree": 151
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13f7"
+  },
+  "titre": "Mad Max: Fury Road",
+  "annee": 2015,
+  "genres": [
+    "Action",
+    "Adventure",
+    "Sci-Fi"
+  ],
+  "note": 8.1,
+  "votes": 1100000,
+  "acteurs": [
+    "Tom Hardy",
+    "Charlize Theron",
+    "Nicholas Hoult"
+  ],
+  "realisateur": "George Miller",
+  "synopsis": "Dans un désert post-apocalyptique, une guerrière se rebelle contre un tyran avec l'aide de Max.",
+  "duree": 120
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13fa"
+  },
+  "titre": "The Martian",
+  "annee": 2015,
+  "genres": [
+    "Adventure",
+    "Drama",
+    "Sci-Fi"
+  ],
+  "note": 8,
+  "votes": 900000,
+  "acteurs": [
+    "Matt Damon",
+    "Jessica Chastain",
+    "Chiwetel Ejiofor"
+  ],
+  "realisateur": "Ridley Scott",
+  "synopsis": "Un astronaute laissé pour mort sur Mars tente de survivre en cultivant de la nourriture et en contactant la Terre.",
+  "duree": 144
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13fc"
+  },
+  "titre": "Blade Runner 2049",
+  "annee": 2017,
+  "genres": [
+    "Sci-Fi",
+    "Drama"
+  ],
+  "note": 8,
+  "votes": 600000,
+  "acteurs": [
+    "Ryan Gosling",
+    "Harrison Ford",
+    "Ana de Armas"
+  ],
+  "realisateur": "Denis Villeneuve",
+  "synopsis": "Un blade runner découvre un secret qui pourrait plonger ce qui reste de la société dans le chaos.",
+  "duree": 164
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13fd"
+  },
+  "titre": "The Prestige",
+  "annee": 2006,
+  "genres": [
+    "Drama",
+    "Mystery",
+    "Sci-Fi"
+  ],
+  "note": 8.5,
+  "votes": 1400000,
+  "acteurs": [
+    "Christian Bale",
+    "Hugh Jackman",
+    "Scarlett Johansson"
+  ],
+  "realisateur": "Christopher Nolan",
+  "synopsis": "Deux magiciens rivaux se livrent une guerre d'illusions qui tourne à l'obsession.",
+  "duree": 130
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13fe"
+  },
+  "titre": "Memento",
+  "annee": 2000,
+  "genres": [
+    "Mystery",
+    "Thriller"
+  ],
+  "note": 8.4,
+  "votes": 1300000,
+  "acteurs": [
+    "Guy Pearce",
+    "Carrie-Anne Moss",
+    "Joe Pantoliano"
+  ],
+  "realisateur": "Christopher Nolan",
+  "synopsis": "Un homme souffrant de pertes de mémoire à court terme enquête sur la mort de sa femme.",
+  "duree": 113
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1400"
+  },
+  "titre": "The King's Speech",
+  "annee": 2010,
+  "genres": [
+    "Biography",
+    "Drama"
+  ],
+  "note": 8,
+  "votes": 700000,
+  "acteurs": [
+    "Colin Firth",
+    "Geoffrey Rush",
+    "Helena Bonham Carter"
+  ],
+  "realisateur": "Tom Hooper",
+  "synopsis": "Le roi George VI lutte contre son bégaiement avec l'aide d'un orthophoniste atypique.",
+  "duree": 118
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1401"
+  },
+  "titre": "Black Swan",
+  "annee": 2010,
+  "genres": [
+    "Drama",
+    "Thriller"
+  ],
+  "note": 8,
+  "votes": 800000,
+  "acteurs": [
+    "Natalie Portman",
+    "Mila Kunis",
+    "Vincent Cassel"
+  ],
+  "realisateur": "Darren Aronofsky",
+  "synopsis": "Une danseuse de ballet sombre dans la paranoïa en préparant un rôle exigeant.",
+  "duree": 108
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1402"
+  },
+  "titre": "Whiplash",
+  "annee": 2014,
+  "genres": [
+    "Drama",
+    "Music"
+  ],
+  "note": 8.5,
+  "votes": 900000,
+  "acteurs": [
+    "Miles Teller",
+    "J.K. Simmons"
+  ],
+  "realisateur": "Damien Chazelle",
+  "synopsis": "Un jeune batteur de jazz subit la pression d'un professeur tyrannique.",
+  "duree": 107
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1403"
+  },
+  "titre": "La La Land",
+  "annee": 2016,
+  "genres": [
+    "Comedy",
+    "Drama",
+    "Music"
+  ],
+  "note": 8,
+  "votes": 650000,
+  "acteurs": [
+    "Ryan Gosling",
+    "Emma Stone"
+  ],
+  "realisateur": "Damien Chazelle",
+  "synopsis": "Une aspirante actrice et un pianiste de jazz tombent amoureux à Los Angeles.",
+  "duree": 128
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1404"
+  },
+  "titre": "The Intouchables",
+  "annee": 2011,
+  "genres": [
+    "Biography",
+    "Comedy",
+    "Drama"
+  ],
+  "note": 8.5,
+  "votes": 900000,
+  "acteurs": [
+    "François Cluzet",
+    "Omar Sy"
+  ],
+  "realisateur": "Olivier Nakache & Éric Toledano",
+  "synopsis": "Un riche tétraplégique engage un aide à domicile d'origine modeste, donnant naissance à une amitié improbable.",
+  "duree": 112
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1405"
+  },
+  "titre": "The Pianist",
+  "annee": 2002,
+  "genres": [
+    "Biography",
+    "Drama",
+    "War"
+  ],
+  "note": 8.5,
+  "votes": 900000,
+  "acteurs": [
+    "Adrien Brody"
+  ],
+  "realisateur": "Roman Polanski",
+  "synopsis": "Un pianiste juif polonais tente de survivre à l'occupation nazie de Varsovie.",
+  "duree": 150
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1406"
+  },
+  "titre": "Gladiator",
+  "annee": 2000,
+  "genres": [
+    "Action",
+    "Adventure",
+    "Drama"
+  ],
+  "note": 8.5,
+  "votes": 1700000,
+  "acteurs": [
+    "Russell Crowe",
+    "Joaquin Phoenix"
+  ],
+  "realisateur": "Ridley Scott",
+  "synopsis": "Un général romain trahi devient gladiateur et cherche à se venger de l'empereur.",
+  "duree": 155
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1407"
+  },
+  "titre": "The Lion King",
+  "annee": 1994,
+  "genres": [
+    "Animation",
+    "Adventure",
+    "Drama"
+  ],
+  "note": 8.5,
+  "votes": 1200000,
+  "acteurs": [
+    "Matthew Broderick",
+    "Jeremy Irons"
+  ],
+  "realisateur": "Roger Allers & Rob Minkoff",
+  "synopsis": "Un jeune lion doit accepter son destin de roi après la mort de son père.",
+  "duree": 88
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1408"
+  },
+  "titre": "Toy Story",
+  "annee": 1995,
+  "genres": [
+    "Animation",
+    "Adventure",
+    "Comedy"
+  ],
+  "note": 8.3,
+  "votes": 1000000,
+  "acteurs": [
+    "Tom Hanks",
+    "Tim Allen"
+  ],
+  "realisateur": "John Lasseter",
+  "synopsis": "Les jouets d'un garçon prennent vie lorsqu'il n'est pas là, menés par un cow-boy nommé Woody.",
+  "duree": 81
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1409"
+  },
+  "titre": "Toy Story 3",
+  "annee": 2010,
+  "genres": [
+    "Animation",
+    "Adventure",
+    "Comedy"
+  ],
+  "note": 8.3,
+  "votes": 900000,
+  "acteurs": [
+    "Tom Hanks",
+    "Tim Allen"
+  ],
+  "realisateur": "Lee Unkrich",
+  "synopsis": "Andy part à l'université, et ses jouets doivent affronter un nouveau départ dans une garderie.",
+  "duree": 103
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a140a"
+  },
+  "titre": "Inside Out",
+  "annee": 2015,
+  "genres": [
+    "Animation",
+    "Adventure",
+    "Comedy"
+  ],
+  "note": 8.1,
+  "votes": 800000,
+  "acteurs": [
+    "Amy Poehler",
+    "Phyllis Smith"
+  ],
+  "realisateur": "Pete Docter",
+  "synopsis": "Les émotions d'une jeune fille prennent forme et doivent gérer un déménagement difficile.",
+  "duree": 95
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a140b"
+  },
+  "titre": "Coco",
+  "annee": 2017,
+  "genres": [
+    "Animation",
+    "Adventure",
+    "Family"
+  ],
+  "note": 8.4,
+  "votes": 600000,
+  "acteurs": [
+    "Anthony Gonzalez",
+    "Gael García Bernal"
+  ],
+  "realisateur": "Lee Unkrich",
+  "synopsis": "Un jeune garçon passionné de musique se retrouve au Pays des Morts pour percer un secret familial.",
+  "duree": 105
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a140c"
+  },
+  "titre": "The Incredibles",
+  "annee": 2004,
+  "genres": [
+    "Animation",
+    "Action",
+    "Adventure"
+  ],
+  "note": 8,
+  "votes": 800000,
+  "acteurs": [
+    "Craig T. Nelson",
+    "Holly Hunter"
+  ],
+  "realisateur": "Brad Bird",
+  "synopsis": "Une famille de super-héros à la retraite reprend du service pour vaincre un nouveau méchant.",
+  "duree": 115
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a140d"
+  },
+  "titre": "Finding Nemo",
+  "annee": 2003,
+  "genres": [
+    "Animation",
+    "Adventure",
+    "Comedy"
+  ],
+  "note": 8.2,
+  "votes": 1100000,
+  "acteurs": [
+    "Albert Brooks",
+    "Ellen DeGeneres"
+  ],
+  "realisateur": "Andrew Stanton",
+  "synopsis": "Un poisson-clown parcourt l'océan pour retrouver son fils capturé.",
+  "duree": 100
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a140e"
+  },
+  "titre": "The Silence of the Lambs",
+  "annee": 1991,
+  "genres": [
+    "Crime",
+    "Drama",
+    "Thriller"
+  ],
+  "note": 8.6,
+  "votes": 1600000,
+  "acteurs": [
+    "Jodie Foster",
+    "Anthony Hopkins"
+  ],
+  "realisateur": "Jonathan Demme",
+  "synopsis": "Une jeune agente du FBI consulte un tueur en série brillant pour arrêter un autre meurtrier.",
+  "duree": 118
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a140f"
+  },
+  "titre": "Se7en",
+  "annee": 1995,
+  "genres": [
+    "Crime",
+    "Drama",
+    "Mystery"
+  ],
+  "note": 8.6,
+  "votes": 1900000,
+  "acteurs": [
+    "Brad Pitt",
+    "Morgan Freeman"
+  ],
+  "realisateur": "David Fincher",
+  "synopsis": "Deux inspecteurs traquent un tueur en série utilisant les sept péchés capitaux comme motif.",
+  "duree": 127
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1410"
+  },
+  "titre": "Fight Club",
+  "annee": 1999,
+  "genres": [
+    "Drama"
+  ],
+  "note": 8.8,
+  "votes": 2200000,
+  "acteurs": [
+    "Brad Pitt",
+    "Edward Norton"
+  ],
+  "realisateur": "David Fincher",
+  "synopsis": "Un employé de bureau insomniaque rencontre un vendeur de savon charismatique et fonde un club de combat.",
+  "duree": 139
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1412"
+  },
+  "titre": "The Grand Budapest Hotel",
+  "annee": 2014,
+  "genres": [
+    "Adventure",
+    "Comedy",
+    "Drama"
+  ],
+  "note": 8.1,
+  "votes": 800000,
+  "acteurs": [
+    "Ralph Fiennes",
+    "Tony Revolori"
+  ],
+  "realisateur": "Wes Anderson",
+  "synopsis": "Un concierge de légende et son jeune lobby boy vivent une série d'aventures rocambolesques.",
+  "duree": 99
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1413"
+  },
+  "titre": "The Imitation Game",
+  "annee": 2014,
+  "genres": [
+    "Biography",
+    "Drama",
+    "War"
+  ],
+  "note": 8,
+  "votes": 700000,
+  "acteurs": [
+    "Benedict Cumberbatch",
+    "Keira Knightley"
+  ],
+  "realisateur": "Morten Tyldum",
+  "synopsis": "Alan Turing tente de casser le code Enigma pendant la Seconde Guerre mondiale.",
+  "duree": 113
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1414"
+  },
+  "titre": "Her",
+  "annee": 2013,
+  "genres": [
+    "Drama",
+    "Romance",
+    "Sci-Fi"
+  ],
+  "note": 8,
+  "votes": 600000,
+  "acteurs": [
+    "Joaquin Phoenix",
+    "Scarlett Johansson"
+  ],
+  "realisateur": "Spike Jonze",
+  "synopsis": "Un homme solitaire tombe amoureux d'un système d'exploitation intelligent.",
+  "duree": 126
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1418"
+  },
+  "titre": "No Country for Old Men",
+  "annee": 2007,
+  "genres": [
+    "Crime",
+    "Drama",
+    "Thriller"
+  ],
+  "note": 8.2,
+  "votes": 1000000,
+  "acteurs": [
+    "Josh Brolin",
+    "Javier Bardem",
+    "Tommy Lee Jones"
+  ],
+  "realisateur": "Ethan Coen & Joel Coen",
+  "synopsis": "Un chasseur trouve une mallette d'argent et devient la cible d'un tueur implacable.",
+  "duree": 122
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1419"
+  },
+  "titre": "There Will Be Blood",
+  "annee": 2007,
+  "genres": [
+    "Drama"
+  ],
+  "note": 8.2,
+  "votes": 700000,
+  "acteurs": [
+    "Daniel Day-Lewis"
+  ],
+  "realisateur": "Paul Thomas Anderson",
+  "synopsis": "Un prospecteur de pétrole sans scrupules construit un empire au détriment de tout ce qui l'entoure.",
+  "duree": 158
+}]
+
+4. db.films.find({
+  acteurs : "Leonardo DiCaprio"
+} )
+[{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13dc"
+  },
+  "titre": "Inception",
+  "annee": 2010,
+  "genres": [
+    "Action",
+    "Sci-Fi",
+    "Thriller"
+  ],
+  "note": 8.8,
+  "votes": 2100000,
+  "acteurs": [
+    "Leonardo DiCaprio",
+    "Joseph Gordon-Levitt",
+    "Elliot Page"
+  ],
+  "realisateur": "Christopher Nolan",
+  "synopsis": "Un voleur spécialisé dans l'extraction de secrets via les rêves est chargé d'implanter une idée dans l'esprit d'un héritier.",
+  "duree": 148
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13f1"
+  },
+  "titre": "Titanic",
+  "annee": 1997,
+  "genres": [
+    "Drama",
+    "Romance"
+  ],
+  "note": 7.9,
+  "votes": 1300000,
+  "acteurs": [
+    "Leonardo DiCaprio",
+    "Kate Winslet",
+    "Billy Zane"
+  ],
+  "realisateur": "James Cameron",
+  "synopsis": "Une romance tragique naît à bord du Titanic entre une jeune aristocrate et un artiste fauché.",
+  "duree": 195
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13f2"
+  },
+  "titre": "The Revenant",
+  "annee": 2015,
+  "genres": [
+    "Adventure",
+    "Drama"
+  ],
+  "note": 8,
+  "votes": 800000,
+  "acteurs": [
+    "Leonardo DiCaprio",
+    "Tom Hardy",
+    "Domhnall Gleeson"
+  ],
+  "realisateur": "Alejandro G. Iñárritu",
+  "synopsis": "Un trappeur laissé pour mort cherche à survivre et à se venger dans une nature hostile.",
+  "duree": 156
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13f3"
+  },
+  "titre": "Shutter Island",
+  "annee": 2010,
+  "genres": [
+    "Mystery",
+    "Thriller"
+  ],
+  "note": 8.2,
+  "votes": 1500000,
+  "acteurs": [
+    "Leonardo DiCaprio",
+    "Mark Ruffalo",
+    "Ben Kingsley"
+  ],
+  "realisateur": "Martin Scorsese",
+  "synopsis": "Deux marshals enquêtent sur la disparition d'une patiente dans un hôpital psychiatrique isolé.",
+  "duree": 138
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13f4"
+  },
+  "titre": "The Wolf of Wall Street",
+  "annee": 2013,
+  "genres": [
+    "Biography",
+    "Crime",
+    "Drama"
+  ],
+  "note": 8.2,
+  "votes": 1500000,
+  "acteurs": [
+    "Leonardo DiCaprio",
+    "Jonah Hill",
+    "Margot Robbie"
+  ],
+  "realisateur": "Martin Scorsese",
+  "synopsis": "L'ascension et la chute d'un courtier sans scrupules dans la finance américaine.",
+  "duree": 180
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13f5"
+  },
+  "titre": "Django Unchained",
+  "annee": 2012,
+  "genres": [
+    "Drama",
+    "Western"
+  ],
+  "note": 8.4,
+  "votes": 1600000,
+  "acteurs": [
+    "Jamie Foxx",
+    "Christoph Waltz",
+    "Leonardo DiCaprio"
+  ],
+  "realisateur": "Quentin Tarantino",
+  "synopsis": "Un esclave affranchi s'allie à un chasseur de primes pour libérer sa femme d'un plantationnaire cruel.",
+  "duree": 165
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13f6"
+  },
+  "titre": "The Departed",
+  "annee": 2006,
+  "genres": [
+    "Crime",
+    "Drama",
+    "Thriller"
+  ],
+  "note": 8.5,
+  "votes": 1400000,
+  "acteurs": [
+    "Leonardo DiCaprio",
+    "Matt Damon",
+    "Jack Nicholson"
+  ],
+  "realisateur": "Martin Scorsese",
+  "synopsis": "Un flic infiltré et une taupe dans la police jouent au chat et à la souris au sein de la mafia.",
+  "duree": 151
+}]
+
+5. db.films.find(
+  {},
+  {titre : 1, annee: 1, _id: 0}
+)
+
+[{
+  "titre": "Inception",
+  "annee": 2010
+},
+{
+  "titre": "The Dark Knight",
+  "annee": 2008
+},
+{
+  "titre": "The Dark Knight Rises",
+  "annee": 2012
+},
+{
+  "titre": "Interstellar",
+  "annee": 2014
+},
+{
+  "titre": "The Matrix",
+  "annee": 1999
+},
+{
+  "titre": "The Matrix Reloaded",
+  "annee": 2003
+},
+{
+  "titre": "The Matrix Revolutions",
+  "annee": 2003
+},
+{
+  "titre": "The Avengers",
+  "annee": 2012
+},
+{
+  "titre": "Avengers: Age of Ultron",
+  "annee": 2015
+},
+{
+  "titre": "Avengers: Infinity War",
+  "annee": 2018
+},
+{
+  "titre": "Avengers: Endgame",
+  "annee": 2019
+},
+{
+  "titre": "The Shawshank Redemption",
+  "annee": 1994
+},
+{
+  "titre": "The Godfather",
+  "annee": 1972
+},
+{
+  "titre": "The Godfather: Part II",
+  "annee": 1974
+},
+{
+  "titre": "Pulp Fiction",
+  "annee": 1994
+},
+{
+  "titre": "The Lord of the Rings: The Fellowship of the Ring",
+  "annee": 2001
+},
+{
+  "titre": "The Lord of the Rings: The Two Towers",
+  "annee": 2002
+},
+{
+  "titre": "The Lord of the Rings: The Return of the King",
+  "annee": 2003
+},
+{
+  "titre": "The Hobbit: An Unexpected Journey",
+  "annee": 2012
+},
+{
+  "titre": "The Hobbit: The Desolation of Smaug",
+  "annee": 2013
+},
+{
+  "titre": "The Hobbit: The Battle of the Five Armies",
+  "annee": 2014
+},
+{
+  "titre": "Titanic",
+  "annee": 1997
+},
+{
+  "titre": "The Revenant",
+  "annee": 2015
+},
+{
+  "titre": "Shutter Island",
+  "annee": 2010
+},
+{
+  "titre": "The Wolf of Wall Street",
+  "annee": 2013
+},
+{
+  "titre": "Django Unchained",
+  "annee": 2012
+},
+{
+  "titre": "The Departed",
+  "annee": 2006
+},
+{
+  "titre": "Mad Max: Fury Road",
+  "annee": 2015
+},
+{
+  "titre": "Edge of Tomorrow",
+  "annee": 2014
+},
+{
+  "titre": "Gravity",
+  "annee": 2013
+},
+{
+  "titre": "The Martian",
+  "annee": 2015
+},
+{
+  "titre": "Arrival",
+  "annee": 2016
+},
+{
+  "titre": "Blade Runner 2049",
+  "annee": 2017
+},
+{
+  "titre": "The Prestige",
+  "annee": 2006
+},
+{
+  "titre": "Memento",
+  "annee": 2000
+},
+{
+  "titre": "The Social Network",
+  "annee": 2010
+},
+{
+  "titre": "The King's Speech",
+  "annee": 2010
+},
+{
+  "titre": "Black Swan",
+  "annee": 2010
+},
+{
+  "titre": "Whiplash",
+  "annee": 2014
+},
+{
+  "titre": "La La Land",
+  "annee": 2016
+},
+{
+  "titre": "The Intouchables",
+  "annee": 2011
+},
+{
+  "titre": "The Pianist",
+  "annee": 2002
+},
+{
+  "titre": "Gladiator",
+  "annee": 2000
+},
+{
+  "titre": "The Lion King",
+  "annee": 1994
+},
+{
+  "titre": "Toy Story",
+  "annee": 1995
+},
+{
+  "titre": "Toy Story 3",
+  "annee": 2010
+},
+{
+  "titre": "Inside Out",
+  "annee": 2015
+},
+{
+  "titre": "Coco",
+  "annee": 2017
+},
+{
+  "titre": "The Incredibles",
+  "annee": 2004
+},
+{
+  "titre": "Finding Nemo",
+  "annee": 2003
+},
+{
+  "titre": "The Silence of the Lambs",
+  "annee": 1991
+},
+{
+  "titre": "Se7en",
+  "annee": 1995
+},
+{
+  "titre": "Fight Club",
+  "annee": 1999
+},
+{
+  "titre": "The Big Short",
+  "annee": 2015
+},
+{
+  "titre": "The Grand Budapest Hotel",
+  "annee": 2014
+},
+{
+  "titre": "The Imitation Game",
+  "annee": 2014
+},
+{
+  "titre": "Her",
+  "annee": 2013
+},
+{
+  "titre": "Ex Machina",
+  "annee": 2014
+},
+{
+  "titre": "Looper",
+  "annee": 2012
+},
+{
+  "titre": "The Curious Case of Benjamin Button",
+  "annee": 2008
+},
+{
+  "titre": "No Country for Old Men",
+  "annee": 2007
+},
+{
+  "titre": "There Will Be Blood",
+  "annee": 2007
+},
+{
+  "titre": "The Prestige of Honor",
+  "annee": 2019
+},
+{
+  "titre": "Galactic Frontier",
+  "annee": 2018
+},
+{
+  "titre": "Urban Shadows",
+  "annee": 2016
+},
+{
+  "titre": "The Last Horizon",
+  "annee": 2020
+},
+{
+  "titre": "Echoes of Tomorrow",
+  "annee": 2017
+},
+{
+  "titre": "Hidden Truths",
+  "annee": 2013
+},
+{
+  "titre": "The Silent City",
+  "annee": 2011
+},
+{
+  "titre": "Rising Tides",
+  "annee": 2014
+},
+{
+  "titre": "Midnight Chase",
+  "annee": 2012
+},
+{
+  "titre": "The Iron Code",
+  "annee": 2010
+},
+{
+  "titre": "Broken Promises",
+  "annee": 2009
+},
+{
+  "titre": "Crimson Skies",
+  "annee": 2005
+},
+{
+  "titre": "Silent Waters",
+  "annee": 2003
+},
+{
+  "titre": "Shadow Protocol",
+  "annee": 2011
+},
+{
+  "titre": "Neon Nights",
+  "annee": 2016
+},
+{
+  "titre": "Frozen Peak",
+  "annee": 2018
+},
+{
+  "titre": "The Last Melody",
+  "annee": 2019
+},
+{
+  "titre": "Tomorrow's Legacy",
+  "annee": 2020
+},
+{
+  "titre": "The Hidden Galaxy",
+  "annee": 2015
+},
+{
+  "titre": "City of Glass",
+  "annee": 2013
+},
+{
+  "titre": "The Last Stand",
+  "annee": 2012
+},
+{
+  "titre": "Echo Valley",
+  "annee": 2011
+},
+{
+  "titre": "Steel Hearts",
+  "annee": 2014
+},
+{
+  "titre": "The Quantum Paradox",
+  "annee": 2016
+},
+{
+  "titre": "Digital Dreams",
+  "annee": 2018
+},
+{
+  "titre": "The Silent Code",
+  "annee": 2019
+},
+{
+  "titre": "Hidden Signals",
+  "annee": 2020
+},
+{
+  "titre": "The Edge of Silence",
+  "annee": 2017
+},
+{
+  "titre": "Rogue Horizon",
+  "annee": 2015
+},
+{
+  "titre": "The Final Algorithm",
+  "annee": 2018
+},
+{
+  "titre": "Shattered Lines",
+  "annee": 2013
+},
+{
+  "titre": "The Crystal Sea",
+  "annee": 2012
+}]
+
+6.db.produits.find({
+  nom: { $regex: /^Laptop/ }
+})
+
+[{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13dd"
+  },
+  "titre": "The Dark Knight",
+  "annee": 2008,
+  "genres": [
+    "Action",
+    "Crime",
+    "Drama"
+  ],
+  "note": 9,
+  "votes": 2800000,
+  "acteurs": [
+    "Christian Bale",
+    "Heath Ledger",
+    "Aaron Eckhart"
+  ],
+  "realisateur": "Christopher Nolan",
+  "synopsis": "Batman affronte le Joker, un criminel anarchiste qui plonge Gotham dans le chaos.",
+  "duree": 152
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13de"
+  },
+  "titre": "The Dark Knight Rises",
+  "annee": 2012,
+  "genres": [
+    "Action",
+    "Thriller"
+  ],
+  "note": 8.4,
+  "votes": 1700000,
+  "acteurs": [
+    "Christian Bale",
+    "Tom Hardy",
+    "Anne Hathaway"
+  ],
+  "realisateur": "Christopher Nolan",
+  "synopsis": "Huit ans après la chute du Joker, Batman doit revenir pour affronter Bane, une nouvelle menace pour Gotham.",
+  "duree": 164
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13e0"
+  },
+  "titre": "The Matrix",
+  "annee": 1999,
+  "genres": [
+    "Action",
+    "Sci-Fi"
+  ],
+  "note": 8.7,
+  "votes": 2100000,
+  "acteurs": [
+    "Keanu Reeves",
+    "Laurence Fishburne",
+    "Carrie-Anne Moss"
+  ],
+  "realisateur": "Lana Wachowski & Lilly Wachowski",
+  "synopsis": "Un hacker découvre que la réalité n'est qu'une simulation créée par des machines.",
+  "duree": 136
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13e1"
+  },
+  "titre": "The Matrix Reloaded",
+  "annee": 2003,
+  "genres": [
+    "Action",
+    "Sci-Fi"
+  ],
+  "note": 7.2,
+  "votes": 650000,
+  "acteurs": [
+    "Keanu Reeves",
+    "Laurence Fishburne",
+    "Carrie-Anne Moss"
+  ],
+  "realisateur": "Lana Wachowski & Lilly Wachowski",
+  "synopsis": "Neo poursuit la lutte contre les machines et découvre l'étendue de ses pouvoirs.",
+  "duree": 138
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13e2"
+  },
+  "titre": "The Matrix Revolutions",
+  "annee": 2003,
+  "genres": [
+    "Action",
+    "Sci-Fi"
+  ],
+  "note": 6.8,
+  "votes": 600000,
+  "acteurs": [
+    "Keanu Reeves",
+    "Laurence Fishburne",
+    "Carrie-Anne Moss"
+  ],
+  "realisateur": "Lana Wachowski & Lilly Wachowski",
+  "synopsis": "L'ultime confrontation entre Neo et les machines décide du destin de l'humanité.",
+  "duree": 129
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13e3"
+  },
+  "titre": "The Avengers",
+  "annee": 2012,
+  "genres": [
+    "Action",
+    "Sci-Fi",
+    "Adventure"
+  ],
+  "note": 8,
+  "votes": 1400000,
+  "acteurs": [
+    "Robert Downey Jr.",
+    "Chris Evans",
+    "Scarlett Johansson"
+  ],
+  "realisateur": "Joss Whedon",
+  "synopsis": "Les super-héros de Marvel s'unissent pour empêcher Loki d'envahir la Terre.",
+  "duree": 143
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13e7"
+  },
+  "titre": "The Shawshank Redemption",
+  "annee": 1994,
+  "genres": [
+    "Drama"
+  ],
+  "note": 9.3,
+  "votes": 2800000,
+  "acteurs": [
+    "Tim Robbins",
+    "Morgan Freeman"
+  ],
+  "realisateur": "Frank Darabont",
+  "synopsis": "Un banquier condamné à tort tisse une amitié profonde avec un codétenu et prépare sa liberté.",
+  "duree": 142
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13e8"
+  },
+  "titre": "The Godfather",
+  "annee": 1972,
+  "genres": [
+    "Crime",
+    "Drama"
+  ],
+  "note": 9.2,
+  "votes": 2000000,
+  "acteurs": [
+    "Marlon Brando",
+    "Al Pacino",
+    "James Caan"
+  ],
+  "realisateur": "Francis Ford Coppola",
+  "synopsis": "Chronique de la famille mafieuse Corleone et de la montée en puissance de Michael.",
+  "duree": 175
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13e9"
+  },
+  "titre": "The Godfather: Part II",
+  "annee": 1974,
+  "genres": [
+    "Crime",
+    "Drama"
+  ],
+  "note": 9,
+  "votes": 1400000,
+  "acteurs": [
+    "Al Pacino",
+    "Robert De Niro",
+    "Robert Duvall"
+  ],
+  "realisateur": "Francis Ford Coppola",
+  "synopsis": "Suite de la saga Corleone, entre l'ascension de Michael et les origines de Vito.",
+  "duree": 202
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13eb"
+  },
+  "titre": "The Lord of the Rings: The Fellowship of the Ring",
+  "annee": 2001,
+  "genres": [
+    "Adventure",
+    "Fantasy"
+  ],
+  "note": 8.8,
+  "votes": 2000000,
+  "acteurs": [
+    "Elijah Wood",
+    "Ian McKellen",
+    "Orlando Bloom"
+  ],
+  "realisateur": "Peter Jackson",
+  "synopsis": "Un hobbit hérite d'un anneau maléfique et entame un voyage pour le détruire.",
+  "duree": 178
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13ec"
+  },
+  "titre": "The Lord of the Rings: The Two Towers",
+  "annee": 2002,
+  "genres": [
+    "Adventure",
+    "Fantasy"
+  ],
+  "note": 8.8,
+  "votes": 1900000,
+  "acteurs": [
+    "Elijah Wood",
+    "Ian McKellen",
+    "Viggo Mortensen"
+  ],
+  "realisateur": "Peter Jackson",
+  "synopsis": "La Communauté est divisée alors que les forces de Sauron se préparent à la guerre.",
+  "duree": 179
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13ed"
+  },
+  "titre": "The Lord of the Rings: The Return of the King",
+  "annee": 2003,
+  "genres": [
+    "Adventure",
+    "Fantasy"
+  ],
+  "note": 9,
+  "votes": 2100000,
+  "acteurs": [
+    "Elijah Wood",
+    "Viggo Mortensen",
+    "Ian McKellen"
+  ],
+  "realisateur": "Peter Jackson",
+  "synopsis": "La bataille finale pour la Terre du Milieu se joue alors que Frodon approche du Mordor.",
+  "duree": 201
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13ee"
+  },
+  "titre": "The Hobbit: An Unexpected Journey",
+  "annee": 2012,
+  "genres": [
+    "Adventure",
+    "Fantasy"
+  ],
+  "note": 7.8,
+  "votes": 800000,
+  "acteurs": [
+    "Martin Freeman",
+    "Ian McKellen",
+    "Richard Armitage"
+  ],
+  "realisateur": "Peter Jackson",
+  "synopsis": "Bilbo Baggins rejoint un groupe de nains pour reprendre leur royaume aux griffes d'un dragon.",
+  "duree": 169
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13ef"
+  },
+  "titre": "The Hobbit: The Desolation of Smaug",
+  "annee": 2013,
+  "genres": [
+    "Adventure",
+    "Fantasy"
+  ],
+  "note": 7.8,
+  "votes": 750000,
+  "acteurs": [
+    "Martin Freeman",
+    "Ian McKellen",
+    "Richard Armitage"
+  ],
+  "realisateur": "Peter Jackson",
+  "synopsis": "Bilbo et les nains poursuivent leur quête vers la Montagne Solitaire et affrontent le dragon Smaug.",
+  "duree": 161
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13f0"
+  },
+  "titre": "The Hobbit: The Battle of the Five Armies",
+  "annee": 2014,
+  "genres": [
+    "Adventure",
+    "Fantasy",
+    "Action"
+  ],
+  "note": 7.4,
+  "votes": 700000,
+  "acteurs": [
+    "Martin Freeman",
+    "Ian McKellen",
+    "Luke Evans"
+  ],
+  "realisateur": "Peter Jackson",
+  "synopsis": "Les forces de la Terre du Milieu convergent pour une bataille décisive autour de l'or d'Erebor.",
+  "duree": 144
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13f2"
+  },
+  "titre": "The Revenant",
+  "annee": 2015,
+  "genres": [
+    "Adventure",
+    "Drama"
+  ],
+  "note": 8,
+  "votes": 800000,
+  "acteurs": [
+    "Leonardo DiCaprio",
+    "Tom Hardy",
+    "Domhnall Gleeson"
+  ],
+  "realisateur": "Alejandro G. Iñárritu",
+  "synopsis": "Un trappeur laissé pour mort cherche à survivre et à se venger dans une nature hostile.",
+  "duree": 156
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13f4"
+  },
+  "titre": "The Wolf of Wall Street",
+  "annee": 2013,
+  "genres": [
+    "Biography",
+    "Crime",
+    "Drama"
+  ],
+  "note": 8.2,
+  "votes": 1500000,
+  "acteurs": [
+    "Leonardo DiCaprio",
+    "Jonah Hill",
+    "Margot Robbie"
+  ],
+  "realisateur": "Martin Scorsese",
+  "synopsis": "L'ascension et la chute d'un courtier sans scrupules dans la finance américaine.",
+  "duree": 180
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13f6"
+  },
+  "titre": "The Departed",
+  "annee": 2006,
+  "genres": [
+    "Crime",
+    "Drama",
+    "Thriller"
+  ],
+  "note": 8.5,
+  "votes": 1400000,
+  "acteurs": [
+    "Leonardo DiCaprio",
+    "Matt Damon",
+    "Jack Nicholson"
+  ],
+  "realisateur": "Martin Scorsese",
+  "synopsis": "Un flic infiltré et une taupe dans la police jouent au chat et à la souris au sein de la mafia.",
+  "duree": 151
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13fa"
+  },
+  "titre": "The Martian",
+  "annee": 2015,
+  "genres": [
+    "Adventure",
+    "Drama",
+    "Sci-Fi"
+  ],
+  "note": 8,
+  "votes": 900000,
+  "acteurs": [
+    "Matt Damon",
+    "Jessica Chastain",
+    "Chiwetel Ejiofor"
+  ],
+  "realisateur": "Ridley Scott",
+  "synopsis": "Un astronaute laissé pour mort sur Mars tente de survivre en cultivant de la nourriture et en contactant la Terre.",
+  "duree": 144
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13fd"
+  },
+  "titre": "The Prestige",
+  "annee": 2006,
+  "genres": [
+    "Drama",
+    "Mystery",
+    "Sci-Fi"
+  ],
+  "note": 8.5,
+  "votes": 1400000,
+  "acteurs": [
+    "Christian Bale",
+    "Hugh Jackman",
+    "Scarlett Johansson"
+  ],
+  "realisateur": "Christopher Nolan",
+  "synopsis": "Deux magiciens rivaux se livrent une guerre d'illusions qui tourne à l'obsession.",
+  "duree": 130
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13ff"
+  },
+  "titre": "The Social Network",
+  "annee": 2010,
+  "genres": [
+    "Biography",
+    "Drama"
+  ],
+  "note": 7.8,
+  "votes": 750000,
+  "acteurs": [
+    "Jesse Eisenberg",
+    "Andrew Garfield",
+    "Justin Timberlake"
+  ],
+  "realisateur": "David Fincher",
+  "synopsis": "L'histoire de la création de Facebook et des conflits juridiques qui s'ensuivent.",
+  "duree": 120
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1400"
+  },
+  "titre": "The King's Speech",
+  "annee": 2010,
+  "genres": [
+    "Biography",
+    "Drama"
+  ],
+  "note": 8,
+  "votes": 700000,
+  "acteurs": [
+    "Colin Firth",
+    "Geoffrey Rush",
+    "Helena Bonham Carter"
+  ],
+  "realisateur": "Tom Hooper",
+  "synopsis": "Le roi George VI lutte contre son bégaiement avec l'aide d'un orthophoniste atypique.",
+  "duree": 118
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1404"
+  },
+  "titre": "The Intouchables",
+  "annee": 2011,
+  "genres": [
+    "Biography",
+    "Comedy",
+    "Drama"
+  ],
+  "note": 8.5,
+  "votes": 900000,
+  "acteurs": [
+    "François Cluzet",
+    "Omar Sy"
+  ],
+  "realisateur": "Olivier Nakache & Éric Toledano",
+  "synopsis": "Un riche tétraplégique engage un aide à domicile d'origine modeste, donnant naissance à une amitié improbable.",
+  "duree": 112
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1405"
+  },
+  "titre": "The Pianist",
+  "annee": 2002,
+  "genres": [
+    "Biography",
+    "Drama",
+    "War"
+  ],
+  "note": 8.5,
+  "votes": 900000,
+  "acteurs": [
+    "Adrien Brody"
+  ],
+  "realisateur": "Roman Polanski",
+  "synopsis": "Un pianiste juif polonais tente de survivre à l'occupation nazie de Varsovie.",
+  "duree": 150
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1407"
+  },
+  "titre": "The Lion King",
+  "annee": 1994,
+  "genres": [
+    "Animation",
+    "Adventure",
+    "Drama"
+  ],
+  "note": 8.5,
+  "votes": 1200000,
+  "acteurs": [
+    "Matthew Broderick",
+    "Jeremy Irons"
+  ],
+  "realisateur": "Roger Allers & Rob Minkoff",
+  "synopsis": "Un jeune lion doit accepter son destin de roi après la mort de son père.",
+  "duree": 88
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a140c"
+  },
+  "titre": "The Incredibles",
+  "annee": 2004,
+  "genres": [
+    "Animation",
+    "Action",
+    "Adventure"
+  ],
+  "note": 8,
+  "votes": 800000,
+  "acteurs": [
+    "Craig T. Nelson",
+    "Holly Hunter"
+  ],
+  "realisateur": "Brad Bird",
+  "synopsis": "Une famille de super-héros à la retraite reprend du service pour vaincre un nouveau méchant.",
+  "duree": 115
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a140e"
+  },
+  "titre": "The Silence of the Lambs",
+  "annee": 1991,
+  "genres": [
+    "Crime",
+    "Drama",
+    "Thriller"
+  ],
+  "note": 8.6,
+  "votes": 1600000,
+  "acteurs": [
+    "Jodie Foster",
+    "Anthony Hopkins"
+  ],
+  "realisateur": "Jonathan Demme",
+  "synopsis": "Une jeune agente du FBI consulte un tueur en série brillant pour arrêter un autre meurtrier.",
+  "duree": 118
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1411"
+  },
+  "titre": "The Big Short",
+  "annee": 2015,
+  "genres": [
+    "Biography",
+    "Comedy",
+    "Drama"
+  ],
+  "note": 7.8,
+  "votes": 500000,
+  "acteurs": [
+    "Christian Bale",
+    "Steve Carell",
+    "Ryan Gosling"
+  ],
+  "realisateur": "Adam McKay",
+  "synopsis": "Plusieurs investisseurs anticipent l'effondrement du marché immobilier américain et parient contre le système.",
+  "duree": 130
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1412"
+  },
+  "titre": "The Grand Budapest Hotel",
+  "annee": 2014,
+  "genres": [
+    "Adventure",
+    "Comedy",
+    "Drama"
+  ],
+  "note": 8.1,
+  "votes": 800000,
+  "acteurs": [
+    "Ralph Fiennes",
+    "Tony Revolori"
+  ],
+  "realisateur": "Wes Anderson",
+  "synopsis": "Un concierge de légende et son jeune lobby boy vivent une série d'aventures rocambolesques.",
+  "duree": 99
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1413"
+  },
+  "titre": "The Imitation Game",
+  "annee": 2014,
+  "genres": [
+    "Biography",
+    "Drama",
+    "War"
+  ],
+  "note": 8,
+  "votes": 700000,
+  "acteurs": [
+    "Benedict Cumberbatch",
+    "Keira Knightley"
+  ],
+  "realisateur": "Morten Tyldum",
+  "synopsis": "Alan Turing tente de casser le code Enigma pendant la Seconde Guerre mondiale.",
+  "duree": 113
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1417"
+  },
+  "titre": "The Curious Case of Benjamin Button",
+  "annee": 2008,
+  "genres": [
+    "Drama",
+    "Fantasy",
+    "Romance"
+  ],
+  "note": 7.8,
+  "votes": 700000,
+  "acteurs": [
+    "Brad Pitt",
+    "Cate Blanchett"
+  ],
+  "realisateur": "David Fincher",
+  "synopsis": "Un homme naît vieux et rajeunit au fil du temps, vivant une histoire d'amour hors du commun.",
+  "duree": 166
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1419"
+  },
+  "titre": "There Will Be Blood",
+  "annee": 2007,
+  "genres": [
+    "Drama"
+  ],
+  "note": 8.2,
+  "votes": 700000,
+  "acteurs": [
+    "Daniel Day-Lewis"
+  ],
+  "realisateur": "Paul Thomas Anderson",
+  "synopsis": "Un prospecteur de pétrole sans scrupules construit un empire au détriment de tout ce qui l'entoure.",
+  "duree": 158
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a141a"
+  },
+  "titre": "The Prestige of Honor",
+  "annee": 2019,
+  "genres": [
+    "Action",
+    "Drama"
+  ],
+  "note": 6.9,
+  "votes": 45000,
+  "acteurs": [
+    "John Smith",
+    "Jane Doe"
+  ],
+  "realisateur": "Alex Carter",
+  "synopsis": "Un ancien soldat retourne dans sa ville natale pour confronter un gang local.",
+  "duree": 109
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a141d"
+  },
+  "titre": "The Last Horizon",
+  "annee": 2020,
+  "genres": [
+    "Action",
+    "Sci-Fi"
+  ],
+  "note": 7.9,
+  "votes": 125000,
+  "acteurs": [
+    "Chris Vale",
+    "Anna Rivers"
+  ],
+  "realisateur": "Nora Bennett",
+  "synopsis": "Des pilotes d'élite défendent la Terre contre une flotte extraterrestre approchant de la frontière solaire.",
+  "duree": 130
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1420"
+  },
+  "titre": "The Silent City",
+  "annee": 2011,
+  "genres": [
+    "Drama",
+    "Thriller"
+  ],
+  "note": 7,
+  "votes": 62000,
+  "acteurs": [
+    "Robert Hill",
+    "Sophie Lane"
+  ],
+  "realisateur": "Mark Rivers",
+  "synopsis": "Dans une ville frappée par une panne de courant géante, un médecin tente de protéger sa famille.",
+  "duree": 104
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1423"
+  },
+  "titre": "The Iron Code",
+  "annee": 2010,
+  "genres": [
+    "Action",
+    "Crime"
+  ],
+  "note": 7,
+  "votes": 64000,
+  "acteurs": [
+    "Victor Hale",
+    "Megan Ross"
+  ],
+  "realisateur": "Colin Price",
+  "synopsis": "Un ancien hacker reprend du service pour déjouer une cyberattaque mondiale.",
+  "duree": 102
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a142a"
+  },
+  "titre": "The Last Melody",
+  "annee": 2019,
+  "genres": [
+    "Drama",
+    "Music"
+  ],
+  "note": 7.5,
+  "votes": 52000,
+  "acteurs": [
+    "Sara Lee",
+    "Adam Brooks"
+  ],
+  "realisateur": "Jonas Reed",
+  "synopsis": "Une pianiste prodige tente de surmonter un traumatisme grâce à la musique.",
+  "duree": 112
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a142c"
+  },
+  "titre": "The Hidden Galaxy",
+  "annee": 2015,
+  "genres": [
+    "Sci-Fi",
+    "Adventure"
+  ],
+  "note": 7.1,
+  "votes": 87000,
+  "acteurs": [
+    "Lucas Ray",
+    "Nora Blake"
+  ],
+  "realisateur": "Samuel Hart",
+  "synopsis": "Une équipe d'astronomes découvre une galaxie cachée qui pourrait contenir une nouvelle forme de vie.",
+  "duree": 119
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a142e"
+  },
+  "titre": "The Last Stand",
+  "annee": 2012,
+  "genres": [
+    "Action"
+  ],
+  "note": 6.8,
+  "votes": 51000,
+  "acteurs": [
+    "John Cole",
+    "Lisa Hart"
+  ],
+  "realisateur": "Greg Miles",
+  "synopsis": "Un shérif d'une petite ville tente d'arrêter un baron de la drogue en fuite.",
+  "duree": 107
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1431"
+  },
+  "titre": "The Quantum Paradox",
+  "annee": 2016,
+  "genres": [
+    "Sci-Fi",
+    "Thriller"
+  ],
+  "note": 7.6,
+  "votes": 99000,
+  "acteurs": [
+    "Alan Pierce",
+    "Julia Snow"
+  ],
+  "realisateur": "Nate Carter",
+  "synopsis": "Un physicien découvre un moyen de se dédoubler dans des réalités parallèles, avec des conséquences imprévisibles.",
+  "duree": 116
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1433"
+  },
+  "titre": "The Silent Code",
+  "annee": 2019,
+  "genres": [
+    "Crime",
+    "Thriller"
+  ],
+  "note": 7.4,
+  "votes": 88000,
+  "acteurs": [
+    "Mark Hale",
+    "Isla Reed"
+  ],
+  "realisateur": "Simon Blake",
+  "synopsis": "Un cryptanalyste découvre un message caché dans les communications d'un cartel.",
+  "duree": 111
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1435"
+  },
+  "titre": "The Edge of Silence",
+  "annee": 2017,
+  "genres": [
+    "Drama",
+    "Thriller"
+  ],
+  "note": 7.3,
+  "votes": 72000,
+  "acteurs": [
+    "Rebecca Gray",
+    "Tom Lee"
+  ],
+  "realisateur": "Ava Walker",
+  "synopsis": "Une analyste financière découvre une fraude massive et devient la cible de ses employeurs.",
+  "duree": 119
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1437"
+  },
+  "titre": "The Final Algorithm",
+  "annee": 2018,
+  "genres": [
+    "Sci-Fi",
+    "Thriller"
+  ],
+  "note": 7.5,
+  "votes": 91000,
+  "acteurs": [
+    "Oliver King",
+    "Hannah Stone"
+  ],
+  "realisateur": "Chad Miller",
+  "synopsis": "Une IA avancée prend le contrôle d'un réseau financier mondial, forçant son créateur à l'arrêter.",
+  "duree": 118
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1439"
+  },
+  "titre": "The Crystal Sea",
+  "annee": 2012,
+  "genres": [
+    "Adventure",
+    "Family"
+  ],
+  "note": 7,
+  "votes": 48000,
+  "acteurs": [
+    "Lily Brooks",
+    "Sam Carter"
+  ],
+  "realisateur": "Holly Reed",
+  "synopsis": "Deux enfants partent en mer à la recherche d'un trésor légendaire laissé par leur grand-père.",
+  "duree": 104
+}]
+
+7.db.films.distinct("genres")
+[
+  'Action',    'Adventure',
+  'Animation', 'Biography',
+  'Comedy',    'Crime',
+  'Drama',     'Family',
+  'Fantasy',   'Music',
+  'Mystery',   'Romance',
+  'Sci-Fi',    'Thriller',
+  'War',       'Western'
+]
+
+8. 
+db.films.find().sort({ note: -1 }).limit(10)
+
+[{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13e7"
+  },
+  "titre": "The Shawshank Redemption",
+  "annee": 1994,
+  "genres": [
+    "Drama"
+  ],
+  "note": 9.3,
+  "votes": 2800000,
+  "acteurs": [
+    "Tim Robbins",
+    "Morgan Freeman"
+  ],
+  "realisateur": "Frank Darabont",
+  "synopsis": "Un banquier condamné à tort tisse une amitié profonde avec un codétenu et prépare sa liberté.",
+  "duree": 142
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13e8"
+  },
+  "titre": "The Godfather",
+  "annee": 1972,
+  "genres": [
+    "Crime",
+    "Drama"
+  ],
+  "note": 9.2,
+  "votes": 2000000,
+  "acteurs": [
+    "Marlon Brando",
+    "Al Pacino",
+    "James Caan"
+  ],
+  "realisateur": "Francis Ford Coppola",
+  "synopsis": "Chronique de la famille mafieuse Corleone et de la montée en puissance de Michael.",
+  "duree": 175
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13e9"
+  },
+  "titre": "The Godfather: Part II",
+  "annee": 1974,
+  "genres": [
+    "Crime",
+    "Drama"
+  ],
+  "note": 9,
+  "votes": 1400000,
+  "acteurs": [
+    "Al Pacino",
+    "Robert De Niro",
+    "Robert Duvall"
+  ],
+  "realisateur": "Francis Ford Coppola",
+  "synopsis": "Suite de la saga Corleone, entre l'ascension de Michael et les origines de Vito.",
+  "duree": 202
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13dd"
+  },
+  "titre": "The Dark Knight",
+  "annee": 2008,
+  "genres": [
+    "Action",
+    "Crime",
+    "Drama"
+  ],
+  "note": 9,
+  "votes": 2800000,
+  "acteurs": [
+    "Christian Bale",
+    "Heath Ledger",
+    "Aaron Eckhart"
+  ],
+  "realisateur": "Christopher Nolan",
+  "synopsis": "Batman affronte le Joker, un criminel anarchiste qui plonge Gotham dans le chaos.",
+  "duree": 152
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13ed"
+  },
+  "titre": "The Lord of the Rings: The Return of the King",
+  "annee": 2003,
+  "genres": [
+    "Adventure",
+    "Fantasy"
+  ],
+  "note": 9,
+  "votes": 2100000,
+  "acteurs": [
+    "Elijah Wood",
+    "Viggo Mortensen",
+    "Ian McKellen"
+  ],
+  "realisateur": "Peter Jackson",
+  "synopsis": "La bataille finale pour la Terre du Milieu se joue alors que Frodon approche du Mordor.",
+  "duree": 201
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13ea"
+  },
+  "titre": "Pulp Fiction",
+  "annee": 1994,
+  "genres": [
+    "Crime",
+    "Drama"
+  ],
+  "note": 8.9,
+  "votes": 2200000,
+  "acteurs": [
+    "John Travolta",
+    "Samuel L. Jackson",
+    "Uma Thurman"
+  ],
+  "realisateur": "Quentin Tarantino",
+  "synopsis": "Des histoires criminelles entremêlées à Los Angeles, racontées de façon non linéaire.",
+  "duree": 154
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a1410"
+  },
+  "titre": "Fight Club",
+  "annee": 1999,
+  "genres": [
+    "Drama"
+  ],
+  "note": 8.8,
+  "votes": 2200000,
+  "acteurs": [
+    "Brad Pitt",
+    "Edward Norton"
+  ],
+  "realisateur": "David Fincher",
+  "synopsis": "Un employé de bureau insomniaque rencontre un vendeur de savon charismatique et fonde un club de combat.",
+  "duree": 139
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13ec"
+  },
+  "titre": "The Lord of the Rings: The Two Towers",
+  "annee": 2002,
+  "genres": [
+    "Adventure",
+    "Fantasy"
+  ],
+  "note": 8.8,
+  "votes": 1900000,
+  "acteurs": [
+    "Elijah Wood",
+    "Ian McKellen",
+    "Viggo Mortensen"
+  ],
+  "realisateur": "Peter Jackson",
+  "synopsis": "La Communauté est divisée alors que les forces de Sauron se préparent à la guerre.",
+  "duree": 179
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13eb"
+  },
+  "titre": "The Lord of the Rings: The Fellowship of the Ring",
+  "annee": 2001,
+  "genres": [
+    "Adventure",
+    "Fantasy"
+  ],
+  "note": 8.8,
+  "votes": 2000000,
+  "acteurs": [
+    "Elijah Wood",
+    "Ian McKellen",
+    "Orlando Bloom"
+  ],
+  "realisateur": "Peter Jackson",
+  "synopsis": "Un hobbit hérite d'un anneau maléfique et entame un voyage pour le détruire.",
+  "duree": 178
+},
+{
+  "_id": {
+    "$oid": "69aec778adf8f131d29a13dc"
+  },
+  "titre": "Inception",
+  "annee": 2010,
+  "genres": [
+    "Action",
+    "Sci-Fi",
+    "Thriller"
+  ],
+  "note": 8.8,
+  "votes": 2100000,
+  "acteurs": [
+    "Leonardo DiCaprio",
+    "Joseph Gordon-Levitt",
+    "Elliot Page"
+  ],
+  "realisateur": "Christopher Nolan",
+  "synopsis": "Un voleur spécialisé dans l'extraction de secrets via les rêves est chargé d'implanter une idée dans l'esprit d'un héritier.",
+  "duree": 148
+}]
+

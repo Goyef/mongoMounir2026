@@ -1,0 +1,810 @@
+use fraudshield_banking
+
+db.createCollection("transactions")
+
+
+
+db.transactions.updateMany(
+  {},
+  [
+    {
+      $set : {
+        Is_International_Transaction : { $eq: ["$Is_International_Transaction", "Yes"] }, 
+        Is_New_Merchant : { $eq: ["$Is_New_Merchant", "Yes"] }, 
+        Unusual_Time_Transaction : { $eq: ["$Unusual_Time_Transaction", "Yes"] } 
+      }
+    }
+  ]
+)
+
+db.transactions.find({Fraud_Label : 'Normal'}).count()
+db.transactions.find().count()
+((db.transactions.find({Fraud_Label : 'Normal'}).count() / db.transactions.find().count()) * 100);
+
+Environ : 95,15 %
+100 - 95,15 = 4,85 % de transactions frauduleuses
+
+db.transactions.find().sort({"Transaction_Amount (in Million)" : -1}).limit(1)
+
+2.1.3
+db.transactions.aggregate([
+  {
+    $match: {
+      Customer_ID: { $exists: true }
+    }
+  },
+  {
+    $group: {
+      _id: "$Customer_ID",
+      numberOfTransactions: { $sum: 1 }
+    }
+  },
+  {
+    $sort: {
+      numberOfTransactions: -1
+    }
+  },
+  {
+    $limit: 10
+  },
+])
+
+2.2.1
+db.transactions.find({
+  'Transaction_Amount (in Million)': { $gt: 5 },
+  Is_International_Transaction: true,
+  Card_Type: 'Credit',
+  Previous_Fraud_Count: { $gt: 0 }
+}).count();
+
+db.transactions.find({
+  'Transaction_Amount (in Million)': { $gt: 5 },
+  Is_International_Transaction: true,
+  Card_Type: 'Credit',
+  Previous_Fraud_Count: { $gt: 0 }
+  Fraud_Label: { $ne: 'Normal' }
+}).count();
+
+2.2.2
+
+db.transactions.find({
+  Unusual_Time_Transaction: true,
+  Distance_From_Home: { $gt: 0 },
+}).count();
+
+db.transactions.find({
+  Unusual_Time_Transaction: true,
+  Distance_From_Home: { $gt: 0 },
+  Fraud_Label: { $ne: 'Normal' }
+}).count();
+
+2.2.3
+db.transactions.find(
+  {
+    Merchant_Category: { $in: ['Electronics', 'Jewelry', 'Luxury Goods'] }
+  },
+  {
+    _id: 0,
+    Transaction_ID: 1,
+    'Transaction_Amount (in Million)': 1,
+    Merchant_Category: 1,
+    Fraud_Label: 1
+  }
+)
+
+2.3.1
+db.transactions.find({
+    Customer_ID: 12345,
+    Transaction_Date: {$gte : ISODate('2025-01-15T00:00:00.000Z'), $lte : ISODate('2025-02-15T00:00:00.000Z')}
+})
+
+db.transactions.updateMany(
+  {
+    Customer_ID: 12345,
+    Transaction_Date: {
+      $gte: ISODate('2025-01-15T00:00:00.000Z'),
+      $lt: ISODate('2025-02-16T00:00:00.000Z')
+    }
+  },
+  {
+    $set: {
+      Fraud_Label: 'Normal'
+    }
+  }
+)
+
+2.3.2
+
+db.transactions.updateMany(
+  {},
+  {
+    $set: { risk_level: 'LOW' }
+  }
+)
+db.transactions.updateMany(
+  {
+    $or: [
+      { 'Transaction_Amount (in Million)': { $gt: 5 } },
+      { Is_International_Transaction: true },
+      { Failed_Transaction_Count: { $gt: 3 } }
+    ]
+  },
+  {
+    $set: { risk_level: 'MEDIUM' }
+  }
+)
+db.transactions.updateMany(
+  {
+    $or: [
+      { 'Transaction_Amount (in Million)': { $gt: 10 } },
+      { Previous_Fraud_Count: { $gt: 2 } },
+      { Distance_From_Home: { $gt: 500 } }
+    ]
+  },
+  {
+    $set: { risk_level: 'HIGH' }
+  }
+)
+2.3.3
+db.transactions.updateMany(
+  {
+    Transaction_Date: { $lt: ISODate('2024-03-10T00:00:00.000Z') }
+  },
+  {
+    $set: { IP_Address: 'ANONYMIZED' }
+  }
+)
+
+Pas de transactions avec une date antérieure au 10 mars 2024, donc aucune mise à jour n'a été effectuée.
+
+2.4.1
+
+db.transactions.aggregate([
+  {
+    $match: {
+      Fraud_Label: { $ne: "Normal" },
+      Failed_Transaction_Count: { $gte: 2 }
+    }
+  },
+  {
+    $out: "archive_transactions"
+  }
+])
+
+
+
+db.archive_transactions.find({
+  $or: [
+    { Fraud_Label: "Normal" },
+    { Failed_Transaction_Count: { $lt: 2 } }
+  ]
+}).count()
+
+db.transactions.deleteMany({
+  Fraud_Label: { $ne: "Normal" },
+  Failed_Transaction_Count: { $gte: 2 }
+})
+
+db.transactions.find().count()
+
+
+3.1.1
+
+db.transactions.aggregate([
+  {
+    $match: {
+      Fraud_Label: "Fraud"
+    }
+  },
+  {
+    $group: {
+      _id: {
+          $substr: ["$Transaction_Time", 0, 2]
+      },
+      fraudCount: { $sum: 1 }
+    }
+  },
+  {
+    $sort: {
+      fraudCount: -1
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      hour: "$_id",
+      fraudCount: 1
+    }
+  },
+])
+3.1.2
+
+db.transactions.aggregate([
+  {
+    $group: {
+      _id: {
+        Customer_ID: "$Customer_ID",
+       
+            date: "$Transaction_Date"
+
+      },
+      transactionsPerDay: { $sum: 1 },
+      hasFraud: {
+        $max: {
+          $cond: [{ $eq: ["$Fraud_Label", "Fraud"] }, 1, 0]
+        }
+      }
+    }
+  },
+  {
+    $match: {
+      transactionsPerDay: { $gt: 10 },
+      hasFraud: 1
+    }
+  },
+  {
+    $group: {
+      _id: "$_id.Customer_ID",
+      totalTransactions: { $sum: "$transactionsPerDay" }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      Customer_ID: "$_id",
+      totalTransactions: 1
+    }
+  },
+  {
+    $sort: {
+      totalTransactions: -1
+    }
+  }
+])
+
+3.2.1
+
+db.transactions.aggregate([
+  {
+    $group: {
+      _id: "$Transaction_Location",
+      totalTransactions: { $sum: 1 },
+      fraudCount: {
+        $sum: {
+          $cond: [{ $eq: ["$Fraud_Label", "Fraud"] }, 1, 0]
+        }
+      },
+      
+      }
+  },
+  {
+    $sort: {
+      fraudCount: -1,
+      totalTransactions: -1
+    }
+  },
+  {
+    $limit: 5
+  },  {
+    $project: {
+      _id: 0,
+      location: "$_id",
+      totalTransactions: 1,
+      fraudCount: 1,
+      fraudRate: {
+        $concat: [
+          {
+            $toString: {
+              $round: [
+                {
+                  $multiply: [
+                    { $divide: ["$fraudCount", "$totalTransactions"] },
+                    100
+                  ]
+                },
+                2
+              ]
+            }
+          },
+          "%"
+        ]
+      }
+    }
+  }
+])
+3.2.2
+db.transactions.aggregate([
+  {
+    $match : {
+       $expr: {
+    $ne: ["$Customer_Home_Location", "$Transaction_Location"]
+  },
+      Distance_From_Home : { $gte : 200}
+    }
+  },
+    {
+    $group: {
+			_id : "$id",
+      totalTransactions: { $sum: 1 },
+      fraudCount: {
+        $sum: {
+          $cond: [{ $eq: ["$Fraud_Label", "Fraud"] }, 1, 0]
+        }
+      },
+      
+      }
+  },
+  {
+    $project: {    
+      fraudRate: {
+        $concat: [
+          {
+            $toString: {
+              $round: [
+                {
+                  $multiply: [
+                    { $divide: ["$fraudCount", "$totalTransactions"] },
+                    100
+                  ]
+                },
+                1
+              ]
+            }
+          },
+          "%"
+        ]
+      }
+    }
+  }
+])
+3.3.1
+
+db.transactions.aggregate([
+  {
+    $match: {
+      Fraud_Label: "Fraud"
+    }
+  },
+  {
+    $group: {
+      _id: "$Merchant_ID",
+      montantTotal: {
+        $sum: "$Transaction_Amount (in Million)"
+      },
+      fraudCount: { $sum: 1 }, 
+      avgMontant: {
+        $avg: "$Transaction_Amount (in Million)"
+      }
+    }
+  },
+  {
+    $sort: {
+      montantTotal: -1,
+      fraudCount: -1
+    }
+  },
+  {
+    $limit: 10
+  },
+  {
+    $project: {
+      _id: 0,
+      MerchantID: "$_id",
+      montantTotal: 1,
+      fraudCount: 1,
+      avgMontant: 1  
+    }
+  }
+])
+3.3.2
+db.transactions.aggregate([ // calcul le ratio d'utilisation de carte de crédit et débit en fonction des catégories de marchants
+  {
+    $match: {
+      Card_Type: { $in: ["Credit", "Debit"] } // on veut que des transactions avec des type de cartes défini
+    }
+  },
+  {
+    $group: { // on groupe par catégorie de marchant et type de carte pour compter le nombre de transactions dans chaque groupe
+      _id: {
+        category: "$Merchant_Category",
+        cardType: "$Card_Type"
+      },
+      transactionCount: { $sum: 1 }
+    }
+  },
+  { // on regroupe par catégorie de marchant pour calculer les ratios
+    $group: {
+      _id: "$_id.category",
+      creditCount: {
+        $sum: {
+          $cond: [{ $eq: ["$_id.cardType", "Credit"] }, "$transactionCount", 0]
+        }
+      },
+      debitCount: {
+        $sum: {
+          $cond: [{ $eq: ["$_id.cardType", "Debit"] }, "$transactionCount", 0]
+        }
+      }
+    }
+  },{
+    $sort: { Credit_Debit_Ratio: -1 }
+  },
+  {
+    $project: {
+      Merchant_Category: "$_id",
+      Credit_Count: 1,
+      Debit_Count: 1,
+      Credit_Debit_Ratio: {
+        $divide: ["$creditCount", "$debitCount"]        
+      },
+      _id: 0
+    }
+  },
+  
+]);
+
+3.4.1
+db.transactions.aggregate([
+  {
+    $match: {
+      $expr: {
+        $gt: [
+          "$Transaction_Amount (in Million)",
+          { $multiply: ["$Avg_Transaction_Amount (in Million)", 3] }
+        ]
+      }
+    }
+  },
+  {
+    $group: {
+      _id: null,
+      totalTransactions: { $sum: 1 },
+      fraudCount: {
+        $sum: {
+          $cond: [{ $eq: ["$Fraud_Label", "Fraud"] }, 1, 0]
+        }
+      }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      totalTransactions: 1,
+      fraudCount: 1,
+      fraudRate: {
+        $round: [
+          {
+            $multiply: [
+              { $divide: ["$fraudCount", "$totalTransactions"] },
+              100
+            ]
+          },
+          2
+        ]
+      }
+    }
+  }
+])
+3.4.2
+db.transactions.aggregate([
+  {
+    $match: {
+      Is_New_Merchant: true,
+      Is_International_Transaction: true
+    }
+  },
+  {
+    $group: {
+      _id: null,
+      totalTransactions: { $sum: 1 },
+      fraudCount: {
+        $sum: {
+          $cond: [{ $eq: ["$Fraud_Label", "Fraud"] }, 1, 0]
+        }
+      }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      totalTransactions: 1,
+      fraudCount: 1,
+      fraudRate: {
+        $round: [
+          {
+            $multiply: [
+              { $divide: ["$fraudCount", "$totalTransactions"] },
+              100
+            ]
+          },
+          2
+        ]
+      }
+    }
+  }
+])
+3.4.3
+db.transactions.aggregate([
+  {
+    $match: {
+      $expr: {
+        $gte: [
+          {
+            $add: [
+              { $cond: { if: { $gt: ['$Transaction_Amount (in Million)', { $multiply: ['$Avg_Transaction_Amount (in Million)', 2] }] }, then: 1, else: 0 } },
+              { $cond: { if: { $eq: ["$Unusual_Time_Transaction", true] }, then: 1, else: 0 } },
+              { $cond: { if: { $eq: ["$Is_New_Merchant", true] }, then: 1, else: 0 } },
+              { $cond: { if: { $eq: ["$Is_International_Transaction", true] }, then: 1, else: 0 } },
+              { $cond: { if: { $gt: ["$Distance_From_Home", 100] }, then: 1, else: 0 } },
+              { $cond: { if: { $gt: ["$Daily_Transaction_Count", 10] }, then: 1, else: 0 } }
+            ]
+          },
+          3
+        ]
+      }
+    }
+  },
+  {
+    $group: {
+      _id: null,
+      totalTransactions: { $sum: 1 },
+      fraudCount: {
+        $sum: {
+          $cond: [{ $eq: ["$Fraud_Label", "Fraud"] }, 1, 0]
+        }
+      }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      totalTransactions: 1,
+      fraudCount: 1,
+      fraudRate: {
+        $round: [
+          {
+            $multiply: [
+              { $divide: ["$fraudCount", "$totalTransactions"] },
+              100
+            ]
+          },
+          2
+        ]
+      }
+    }
+  }
+])
+
+4.1.2
+
+db.transactions.find({ 
+Fraud_Label: "Fraud", 
+Unusual_Time_Transaction: true 
+}).explain("executionStats")
+
+db.transactions.find({ 
+Fraud_Label: "Fraud", 
+risk_level: "HIGH" 
+}).explain("executionStats")
+
+db.transactions.find({ 
+Fraud_Label: "Fraud", 
+"Transaction_Amount (in Million)": {
+  $gt : 5
+} 
+}).explain("executionStats")
+
+
+
+4.2.2
+db.transactions.createIndex(
+  {
+    Customer_ID: 1,
+    Transaction_Date : -1,
+    "TransactionAmount (in Million)" : 1
+  }
+)
+
+4.2.3
+db.transactions.createIndex(
+  {
+    Transaction_Location: 1,
+    Merchant_Category : 1
+  }
+)
+
+4.2.4
+db.transactions.createIndex(
+  { IP_Address: 1 },
+  { unique: true }
+)
+
+ Index build failed: 9f742595-42a5-4edf-b80e-39a30fadc34c: Collection fraudshield_banking.transactions ( 9475f58b-2cd4-4208-9f8d-b4fd08a362b8 ) :: caused by :: E11000 duplicate key error collection: fraudshield_banking.transactions index: IP_Address_1 dup key: { IP_Address: null }
+ mais noramlement E11000 
+
+4.3.1
+
+db.transactions.createIndex(
+  {
+    Customer_ID: 1,
+    Transaction_Date: -1,
+    "Transaction_Amount (in Million)": -1
+  },
+  {
+    partialFilterExpression: {
+      $and: [
+        { Fraud_Label: "Fraud" },
+        { "Transaction_Amount (in Million)": { $gt: 1 } }
+      ]
+    },
+    name: "idx_high_value_fraud"
+  }
+)
+
+4.3.2
+db.transactions.createIndex(
+  {Previous_Fraud_Count : -1},
+  {
+    sparse : true
+  }
+)
+4.3.3
+db.users.stats().indexSizes
+db.transactions.aggregate([
+  { $indexStats: {} }
+])
+
+
+4.4.1
+db.transactions.find( 
+  { Customer_ID: 84394 }, 
+  { Customer_ID: 1, "Transaction_Amount (in Million)": 1, Transaction_Date: 1, _id: 0 } ).explain("executionStats")
+
+  5.1.1
+  db.transactions.aggregate([
+  {
+    $group: {
+      _id: "$Card_Type",
+      montantTotal: { 
+        $sum: "$Transaction_Amount (in Million)" 
+      },
+      montantMoyen: { 
+        $avg: "$Transaction_Amount (in Million)" 
+      },
+      nombreTransactions: { 
+        $sum: 1 
+      }
+    }
+  },
+  {
+    $sort: { 
+      montantTotal: -1 
+    }
+  },{
+    $project : {
+      _id : 0,
+      CardType : "$_id",
+      MontantTotalenMillion : "$montantTotal",
+      MontantMoyenenMillion : "$montantMoyen",
+      NombreDeTransaction : "$nombreTransactions"
+    }
+  }
+])
+
+5.1.2 
+Changement dues au manque de données correcte
+db.transactions.aggregate([
+  {
+    $group: {
+      _id: "$Merchant_Category",
+      nombreTransactions: { 
+        $sum: 1 
+      },
+      fraudCount: {
+        $sum: {
+          $cond: [{ $eq: ["$Fraud_Label", "Fraud"] }, 1, 0]
+        }
+      },
+      montantTotalFraudes: {
+        $sum: {
+          $cond: [
+            { $eq: ["$Fraud_Label", "Fraud"] },
+            "$Transaction_Amount (in Million)",
+            0
+          ]
+        }
+      }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      CatégorieMarchand: "$_id",
+      NombreDeTransaction: "$nombreTransactions",
+      NombreDeFraude: "$fraudCount",
+      TauxDeFraudeEnPourcentage: {
+        $round: [
+          {
+            $multiply: [
+              {
+                $divide: ["$fraudCount", "$nombreTransactions"]
+              },
+              100
+            ]
+          },
+          1
+        ]
+      },
+      MontantMoyenFraude: {
+        $round: [
+          {
+            $cond: [
+              { $eq: ["$fraudCount", 0] },
+              0,
+              { $divide: ["$montantTotalFraudes", "$fraudCount"] }
+            ]
+          },
+          2
+        ]
+      }
+    }
+  },
+  {
+    $match: {
+      TauxDeFraudeEnPourcentage: { $gt: 3 }
+    }
+  },
+  {
+    $sort: {
+      TauxDeFraudeEnPourcentage: -1
+    }
+  }
+])
+
+5.1.3
+db.transactions.aggregate([
+  { 
+    $group: {
+      _id: "$Customer_ID", 
+      SoldeEnMillion: { 
+        $max: "$Account_Balance (in Million)" 
+      }, 
+      NombreTransactions: {
+        $sum: 1 
+      } 
+    } 
+  },
+
+  { 
+    $sort: { 
+      SoldeEnMillion: -1 
+    } 
+  },
+  { 
+    $limit: 20 
+  },
+    { 
+    $project: 
+    { _id: 0, 
+      Customer_ID: "$_id", 
+      SoldeEnMillion: 1, 
+      NombreTransactions: 1 
+    }
+  },
+])
+
+5.2.1
+
+Pour avoir des données utilisables
+db.archive_transactions.aggregate([
+  {
+    $match: {
+      Fraud_Label: { $ne: "Normal" },
+      Failed_Transaction_Count: { $gte: 2 }
+    }
+  },
+  {
+    $out: "transactions"
+  }
+])
+
