@@ -795,16 +795,178 @@ db.transactions.aggregate([
 
 5.2.1
 
-Pour avoir des données utilisables
-db.archive_transactions.aggregate([
+
+db.transactions.aggregate([  
   {
-    $match: {
-      Fraud_Label: { $ne: "Normal" },
-      Failed_Transaction_Count: { $gte: 2 }
+    $group: {
+      _id: {
+        Année: { $isoWeekYear: "$Transaction_Date" },
+        Semaine: { $isoWeek: "$Transaction_Date" }
+      },
+      Nombre_Transactions: { $sum: 1 },
+      Nombre_Fraudes: {
+        $sum: {
+          $cond: [{ $eq: ["$Fraud_Label", "Fraud"] }, 1, 0]
+        }
+      },
+      Montant_Total_Fraudes_in_Milion: {
+        $sum: {
+          $cond: [
+            { $eq: ["$Fraud_Label", "Fraud"] },
+            "$Transaction_Amount (in Million)",
+            0
+          ]
+        }
+      },
+      Montant_Moyen_Fraude: {
+        $avg: {
+          $cond: [
+            { $eq: ["$Fraud_Label", "Fraud"] },
+            "$Transaction_Amount (in Million)",
+            0
+          ]
+        }
+      }
     }
   },
   {
-    $out: "transactions"
+    $project: {
+      _id: 0,
+      Année: "$_id.Année",
+      Semaine: "$_id.Semaine",
+      Nombre_Transactions: 1,
+      Nombre_Fraudes: 1,
+      Montant_Total_Fraudes_in_Milion: 1,
+      Montant_Moyen_Fraude: { $round: ["$Montant_Moyen_Fraude", 2] },
+    }
+  },
+])
+5.2.2
+Pour avoir des données liées à la question il faut refaire un import de zero du dump csv
+
+db.transactions.aggregate([
+  {
+    $facet: {
+      groupe1: [
+        { $match: { Previous_Fraud_Count: 0 } },
+        {
+          $group: {
+            _id: null,
+            totalTransactions: { $sum: 1 },
+            fraudesActuelles: {
+              $sum: { $cond: [{ $eq: ["$Fraud_Label", "Fraud"] }, 1, 0] }
+            },
+            montantMoyen: { $avg: "$Transaction_Amount (in Million)" }
+          }
+        },
+        {
+          $project: {
+            _id: 0,
+            Groupe: "Groupe 1 : Clients propres (0 fraude)",
+            TauxFraudeActuel_enPourcentage: {
+              $round: [
+                { $multiply: [{ $divide: ["$fraudesActuelles", "$totalTransactions"] }, 100] },
+                2
+              ]
+            },
+            MontantMoyenTransactionsEnMillion: { $round: ["$montantMoyen", 2] }
+          }
+        }
+      ],
+      
+      groupe2: [
+        { $match: { Previous_Fraud_Count: { $gte: 1, $lte: 2 } } },
+        {
+          $group: {
+            _id: null,
+            totalTransactions: { $sum: 1 },
+            fraudesActuelles: {
+              $sum: { $cond: [{ $eq: ["$Fraud_Label", "Fraud"] }, 1, 0] }
+            },
+            montantMoyen: { $avg: "$Transaction_Amount (in Million)" }
+          }
+        },
+        {
+          $project: {
+            _id: 0,
+            Groupe: "Groupe 2 : Risque modéré (1-2 fraudes)",
+            TauxFraudeActuel_enPourcentage: {
+              $round: [
+                { $multiply: [{ $divide: ["$fraudesActuelles", "$totalTransactions"] }, 100] },
+                2
+              ]
+            },
+            MontantMoyenTransactionsEnMillion: { $round: ["$montantMoyen", 2] }
+          }
+        }
+      ],
+      
+      groupe3: [
+        { $match: { Previous_Fraud_Count: { $gt: 2 } } },
+        {
+          $group: {
+            _id: null,
+            totalTransactions: { $sum: 1 },
+            fraudesActuelles: {
+              $sum: { $cond: [{ $eq: ["$Fraud_Label", "Fraud"] }, 1, 0] }
+            },
+            montantMoyen: { $avg: "$Transaction_Amount (in Million)" }  
+          }
+        },
+        {
+          $project: {
+            _id: 0,
+            Groupe: "Groupe 3 : Haut risque (>2 fraudes)",
+            TauxFraudeActuel_enPourcentage: {
+              $round: [
+                { $multiply: [{ $divide: ["$fraudesActuelles", "$totalTransactions"] }, 100] },
+                2
+              ]
+            },
+            MontantMoyenTransactionsEnMillion: { $round: ["$montantMoyen", 2] }
+          }
+        }
+      ]
+    }
+  },
+])
+
+5.2.3
+
+db.transactions.aggregate([
+  {
+    $group: {
+      _id: { $substr: ["$Transaction_Time", 0, 2] },
+      total: { $sum: 1 },
+      fraudes: {
+        $sum: { $cond: [{ $eq: ["$Fraud_Label", "Fraud"] }, 1, 0] }
+      }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      heure: "$_id",
+      ratioFraudePourcentage: {
+        $round: [
+          { $multiply: [{ $divide: ["$fraudes", "$total"] }, 100] },
+          2
+        ]
+      }
+    }
+  },
+  {
+    $sort: { ratioFraudePourcentage: -1 }
+  },
+  {
+    $limit: 5
   }
 ])
+
+
+
+
+
+
+
 
