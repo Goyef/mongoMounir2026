@@ -283,18 +283,13 @@ db.transactions.aggregate([
       totalTransactions: -1
     }
   },
-  {
-    $limit: 5
-  },  {
+ {
     $project: {
       _id: 0,
       location: "$_id",
       totalTransactions: 1,
       fraudCount: 1,
-      fraudRate: {
-        $concat: [
-          {
-            $toString: {
+      fraudRateInPercent: {
               $round: [
                 {
                   $multiply: [
@@ -304,13 +299,12 @@ db.transactions.aggregate([
                 },
                 2
               ]
-            }
-          },
-          "%"
-        ]
       }
     }
-  }
+  },
+    {
+    $limit: 5
+  }, 
 ])
 3.2.2
 db.transactions.aggregate([
@@ -963,6 +957,329 @@ db.transactions.aggregate([
   }
 ])
 
+5.3.1
+
+db.merchants.insertMany([
+  {
+    Merchant_ID: 97028,
+    nom: "ATM Singapore Central",
+    adresse: "123 Orchard Road, Singapore 238858",
+    categorie: "ATM",
+    date_ouverture: new Date("2019-06-15T00:00:00Z"),
+  },
+  {
+    Merchant_ID: 42828,
+    nom: "Restaurant XYZ",
+    adresse: "456 Bukit Timah Road, Singapore 228845",
+    categorie: "Restaurant",
+    date_ouverture: new Date("2020-03-20T00:00:00Z"),
+  },
+  {
+    Merchant_ID: 27901,
+    nom: "Electronics Store",
+    adresse: "789 Clementi Road, Singapore 228899",
+    categorie: "Electronics",
+    date_ouverture: new Date("2021-10-15T00:00:00Z"),
+  },
+  {
+    Merchant_ID: 51759,
+    nom: "Fuel Station",
+    adresse: "101 Jurong East Road, Singapore 600101",
+    categorie: "Fuel",
+    date_ouverture: new Date("2022-07-25T00:00:00Z"),
+  },
+  {
+    Merchant_ID: 74937,
+    nom: "Grocery Mart",
+    adresse: "321 Little India Road, Singapore 228811",
+    categorie: "Grocery",
+    date_ouverture: new Date("2023-02-12T00:00:00Z"),
+  },
+  {
+    Merchant_ID: 62567,
+    nom: "Fashion Store",
+    adresse: "456 Orchard Road, Singapore 238858",
+    categorie: "ATM",
+    date_ouverture: new Date("2008-09-10T00:00:00Z"),
+  },
+  {
+    Merchant_ID: 41227,
+    nom: "Luxury Boutique",
+    adresse: "789 Marina Bay Sands, Islamabad 018956",
+    categorie: "ATM",
+    date_ouverture: new Date("2018-11-05T00:00:00Z"),
+  },
+  {
+    Merchant_ID: 76066,
+    nom: "Tech Store",
+    adresse: "221B Baker Street, London 238858",
+    categorie: "Electronics",
+    date_ouverture: new Date("2020-05-15T00:00:00Z"),
+  },
+  {
+    Merchant_ID: 67657,
+    nom: "Coffee Shop",
+    adresse: "123 Main Street, New York 10001",
+    categorie: "Restaurant",
+    date_ouverture: new Date("2019-08-20T00:00:00Z"),
+  },
+  {
+    Merchant_ID: 17739,
+    nom: "Bookstore",
+    adresse: "456 Elm Street, San Francisco 94101",
+    categorie: "ATM",
+    date_ouverture: new Date("2018-03-15T00:00:00Z"),
+  }
+]);
+
+db.transactions.aggregate([
+  {
+    $match: { Fraud_Label: "Fraud" }
+  },
+  {
+    $lookup: {
+      from: "merchants",
+      localField: "Merchant_ID",
+      foreignField: "Merchant_ID",
+      as: "merchant_info"
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      Transaction_ID: 1,
+      "Transaction_Amount (in Million)": 1,
+      Merchant_Name: {
+        $arrayElemAt: ["$merchant_info.nom", 0]
+      },
+      Merchant_Category: {
+        $arrayElemAt: ["$merchant_info.categorie", 0]
+      }
+    }
+  },
+  {
+    $sort: { "Transaction_Amount (in Million)": -1 }
+  },
+])
+
+5.3.2 
+
+skip
+
+
+5.4.1 
+
+
+
+db.transactions.aggregate([
+  {
+    $group: {
+      _id: {
+        Transaction_ID: "$Transaction_ID",
+        Transaction_Amount: "$Transaction_Amount (in Million)",
+        Fraud_Label: "$Fraud_Label",
+        Is_International: "$Is_International_Transaction",
+        Is_New_Merchant: "$Is_New_Merchant",
+        Unusual_Time: "$Unusual_Time_Transaction",
+        Distance: "$Distance_From_Home",
+        Avg_Amount: "$Avg_Transaction_Amount (in Million)",
+        Failed_Count: "$Failed_Transaction_Count"
+      }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      Transaction_ID: "$_id.Transaction_ID",
+      Fraud_Label: "$_id.Fraud_Label",
+      score_suspicion: {
+        $add: [
+          { $cond: ["$_id.Is_International", 3, 0] },
+          { $cond: ["$_id.Is_New_Merchant", 2, 0] },
+          { $cond: ["$_id.Unusual_Time", 2, 0] },
+          { $cond: [{ $gt: ["$_id.Distance", 100] }, 2, 0] },
+          {
+            $cond: [
+              { $gt: ["$_id.Transaction_Amount", { $multiply: ["$_id.Avg_Amount", 2] }] },
+              3,
+              0
+            ]
+          },
+          "$_id.Failed_Count"
+        ]
+      }
+    }
+  },
+  {
+    $sort : {
+      score_suspicion : -1
+    }
+  },
+  {
+    $limit : 50
+  }
+])
+
+5.4.2 skip
+
+6.1.1 
+
+qkip
+
+6.1.2
+skip
+
+
+6.2.1
+db.transactions.createIndex({
+  Customer_ID: 1,
+  Fraud_Label: 1,
+  Transaction_Amount: -1, 
+  Transaction_Date: 1     
+});
+
+Voir screenshots pour avant / après
+
+
+6.2.2 
+
+db.transactions.createIndex(
+  { Customer_ID: 1, Fraud_Label: 1 },
+  { sparse: true,}
+)
+Le client 84394 n'a pas de fraudes mais c'est le même principe
+
+db.transactions.find(
+  { Customer_ID: 84394, Fraud_Label: "Normal" },
+)
+.limit(1)
+
+6.3.1
+
+db.createView(
+  "public_transactions",
+  "transactions",
+  [
+    {
+      $match: {
+        Transaction_Date: {
+          $gte: new Date(new Date().getFullYear(), new Date().getMonth() - 1, 1),
+          $lt: new Date(new Date().getFullYear(), new Date().getMonth(), 1)
+        }
+      }
+    },
+    {
+      $project: {
+        IP_Address: 0,
+        Device_ID: 0,
+        Customer_Home_Location: 0
+      }
+    }
+  ]
+);
+6.3.2 
+db.createView(
+  "fraud_summary_by_merchant_category",
+  "transactions",
+  [
+    {
+      $match: {
+        Fraud_Label: "Fraud"
+      }
+    },
+    {
+      $group: {
+        _id: "$Merchant_Category",
+        total_fraud_transactions: { $sum: 1 },
+        total_fraud_amount: { $sum: "$Transaction_Amount (in Million)" },
+        avg_fraud_amount: { $avg: "$Transaction_Amount (in Million)" },
+      }
+    },
+    {
+      $project: {
+        _id: 0,
+        merchant_category: "$_id",
+        total_fraud_transactions: 1,
+        total_fraud_amount: { $round: ["$total_fraud_amount", 2] },
+        avg_fraud_amount: { $round: ["$avg_fraud_amount", 2] },
+      }
+    },
+    {
+      $sort: {
+        total_fraud_amount: -1
+      }
+    }
+  ]
+);
+
+7.2
+db.transactions.countDocuments({
+  Fraud_Label: "Fraud",
+  Transaction_Date: {
+    $gte: new Date(new Date().getTime() - 24 * 60 * 60 * 1000)
+  }
+});
+
+db.transactions.aggregate([
+  {
+    $match: {
+      Fraud_Label: "Fraud",
+      Transaction_Date: {
+        $gte: new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 7)
+      }
+    }
+  },
+  {
+    $group: {
+      _id: "$Merchant_Category",
+      total_fraud_transactions: { $sum: 1 },
+      total_fraud_amount: { $sum: "$Transaction_Amount (in Million)" }
+    }
+  },
+  {
+    $sort: { total_fraud_amount: -1 }
+  },
+
+  {
+    $project: {
+      _id: 0,
+      Merchant_Category: "$_id",
+      Total_Fraud_Transactions: 1,
+      Total_Fraud_AmountInMillion: { $round: ["$total_fraud_amount", 2] }
+    }
+  },
+    {
+    $limit: 5
+  },
+]);
+
+skip 
+
+db.transactions.aggregate([
+  {
+    $match: {
+      Fraud_Label: "Fraud",
+      Transaction_Date: {
+        $gte: new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 1)
+      }
+    }
+  },
+  {
+    $group: {
+      _id:  "$Transaction_Date" ,
+      total_fraud_amount: { $sum: "$Transaction_Amount (in Million)" }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      Date: "$_id",
+      Total_Fraud_Amount: { $round: ["$total_fraud_amount", 2] }
+    }
+  }
+]);
+
+skip
 
 
 
